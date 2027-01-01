@@ -5,47 +5,94 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>张凯轩爱音乐</title>
     <style>
+        /* ===== 主题变量 ===== */
+        :root {
+            --bg: #fff8f3;
+            --text: #3d2b24;
+            --heading: #a33b2a;
+            --card-bg: #fffdfb;
+            --card-border: #e8b4a0;
+            --banner-bg: #a33b2a;
+            --banner-text: #ffffff;
+            --footer-border: #e8b4a0;
+            --footer-text: #7a5a4e;
+            --input-border: #d9b3a3;
+            --hover-bg: #f0f0f0;
+            --hover-outline: #999999;
+            --btn-hover-bg: #f6e3dc;
+            --btn-hover-outline: #a33b2a;
+            --li-hover-bg: #fdf1eb;
+            --li-hover-outline: #e8b4a0;
+            --link: #a33b2a;
+            --modal-overlay: rgba(61, 43, 36, 0.45);
+        }
+
+        /* 极简浅色主题 */
+        body.theme-minimal {
+            --bg: #ffffff;
+            --text: #222222;
+            --heading: #111111;
+            --card-bg: #ffffff;
+            --card-border: #dddddd;
+            --banner-bg: #f2f2f2;
+            --banner-text: #222222;
+            --footer-border: #dddddd;
+            --footer-text: #666666;
+            --input-border: #cccccc;
+            --hover-bg: #f5f5f5;
+            --hover-outline: #999999;
+            --btn-hover-bg: #eaeaea;
+            --btn-hover-outline: #666666;
+            --li-hover-bg: #f5f5f5;
+            --li-hover-outline: #cccccc;
+            --link: #222222;
+            --modal-overlay: rgba(0, 0, 0, 0.35);
+        }
+
+        /* ===== 基础悬停 ===== */
         a:hover, button:hover, input:hover, select:hover, textarea:hover, li:hover {
-            background-color: #f0f0f0;
-            outline: 1px solid #999;
+            background-color: var(--hover-bg);
+            outline: 1px solid var(--hover-outline);
             outline-offset: 2px;
         }
         audio:hover {
-            outline: 1px solid #999;
+            outline: 1px solid var(--hover-outline);
             outline-offset: 2px;
         }
+
+        /* ===== 主题应用 ===== */
         body {
-            background-color: #fff8f3;
-            color: #3d2b24;
+            background-color: var(--bg);
+            color: var(--text);
         }
         h1, h2 {
-            color: #a33b2a;
+            color: var(--heading);
         }
         .theme-card {
-            background-color: #fffdfb;
-            border: 1px solid #e8b4a0;
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
         }
         .theme-banner {
-            background-color: #a33b2a;
-            color: #fff;
+            background-color: var(--banner-bg);
+            color: var(--banner-text);
         }
         .theme-footer {
-            border-top-color: #e8b4a0;
-            color: #7a5a4e;
+            border-top-color: var(--footer-border);
+            color: var(--footer-text);
         }
         input, select, textarea, button {
-            border-color: #d9b3a3;
+            border-color: var(--input-border);
         }
         button:hover, input:hover, select:hover, textarea:hover {
-            background-color: #f6e3dc;
-            outline-color: #a33b2a;
+            background-color: var(--btn-hover-bg);
+            outline-color: var(--btn-hover-outline);
         }
         li:hover {
-            background-color: #fdf1eb;
-            outline-color: #e8b4a0;
+            background-color: var(--li-hover-bg);
+            outline-color: var(--li-hover-outline);
         }
         a {
-            color: #a33b2a;
+            color: var(--link);
         }
 
         /* 专辑封面卡片 */
@@ -56,20 +103,20 @@
             width: 160px;
             cursor: pointer;
             padding: 0.75rem;
-            border: 1px solid #e8b4a0;
+            border: 1px solid var(--card-border);
             border-radius: 6px;
-            background: #fffdfb;
+            background: var(--card-bg);
             transition: background 0.15s;
         }
         .album-cover-card:hover {
-            background: #fdf1eb;
+            background: var(--li-hover-bg);
         }
         .album-cover-card img {
             width: 140px;
             height: 140px;
             object-fit: cover;
             border-radius: 4px;
-            border: 1px solid #e8b4a0;
+            border: 1px solid var(--card-border);
         }
         .album-cover-card .album-name {
             margin-top: 0.5rem;
@@ -79,7 +126,7 @@
         }
         .album-cover-card .album-artist {
             font-size: 0.8rem;
-            color: #7a5a4e;
+            color: var(--footer-text);
             text-align: center;
         }
 
@@ -88,7 +135,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(61, 43, 36, 0.45);
+            background: var(--modal-overlay);
             z-index: 1000;
             align-items: center;
             justify-content: center;
@@ -97,10 +144,9 @@
         .modal-overlay.open {
             display: flex;
         }
-        /* 弹窗主体 */
         .modal-box {
-            background: #fffdfb;
-            border: 1px solid #e8b4a0;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
             border-radius: 8px;
             max-width: 620px;
             width: 100%;
@@ -119,20 +165,21 @@
         .modal-header h3 {
             margin: 0;
             font-size: 1.15rem;
-            color: #a33b2a;
+            color: var(--heading);
         }
         .modal-close {
-            border: 1px solid #d9b3a3;
+            border: 1px solid var(--input-border);
             border-radius: 4px;
-            background: #fff;
+            background: var(--card-bg);
+            color: var(--text);
             cursor: pointer;
             padding: 0.2rem 0.5rem;
             font-size: 0.9rem;
             white-space: nowrap;
         }
         .modal-close:hover {
-            background: #f6e3dc;
-            outline: 1px solid #a33b2a;
+            background: var(--btn-hover-bg);
+            outline: 1px solid var(--btn-hover-outline);
             outline-offset: 2px;
         }
     </style>
@@ -142,25 +189,31 @@
     <!-- 新年主题横幅 -->
     <div class="theme-banner" style="padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
         <span id="newYearText" style="font-weight: 600; flex: 1; text-align: center;">🎉 新年快乐 · 张凯轩爱音乐 🎉</span>
-        <a href="changelog.html" id="changelogLink" style="color: #fff; text-decoration: underline; white-space: nowrap; font-size: 0.9rem;">更新日志</a>
+        <a href="changelog.html" id="changelogLink" style="color: var(--banner-text); text-decoration: underline; white-space: nowrap; font-size: 0.9rem;">更新日志</a>
     </div>
 
     <!-- 顶部标题栏 -->
     <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
         <div>
             <h1 id="mainTitle" style="font-size: 1.5rem; font-weight: 600; margin: 0 0 0.25rem 0;">张凯轩爱音乐</h1>
-            <p id="subtitle" style="margin: 0 0 1rem 0; color: #5c4036;">音乐列表。可按歌曲名、艺术家、专辑或标签搜索筛选。</p>
+            <p id="subtitle" style="margin: 0 0 1rem 0; color: var(--footer-text);">音乐列表。可按歌曲名、艺术家、专辑或标签搜索筛选。</p>
         </div>
-        <button id="langToggle" type="button"
-                style="padding: 0.3rem 0.6rem; font-size: 0.9rem; border: 1px solid #d9b3a3; border-radius: 4px; background: #fff; cursor: pointer;">
-            日本語
-        </button>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end;">
+            <button id="themeToggle" type="button"
+                    style="padding: 0.3rem 0.6rem; font-size: 0.9rem; border: 1px solid var(--input-border); border-radius: 4px; background: var(--card-bg); color: var(--text); cursor: pointer;">
+                极简主题
+            </button>
+            <button id="langToggle" type="button"
+                    style="padding: 0.3rem 0.6rem; font-size: 0.9rem; border: 1px solid var(--input-border); border-radius: 4px; background: var(--card-bg); color: var(--text); cursor: pointer;">
+                日本語
+            </button>
+        </div>
     </div>
 
     <!-- 最近更新 -->
     <section class="theme-card" style="margin: 0 0 1.5rem 0; padding: 1rem; border-radius: 6px;">
         <h2 id="updateTitle" style="font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem 0;">最近更新</h2>
-        <p id="updateDesc" style="margin: 0; color: #5c4036; font-size: 0.95rem;">2026 年 1 月 2 日：新增专辑封面功能（测试）；更新日志独立页面已上线。</p>
+        <p id="updateDesc" style="margin: 0; color: var(--footer-text); font-size: 0.95rem;">2026 年 1 月 2 日：新增专辑封面功能（测试）与主题切换；更新日志独立页面已上线。</p>
     </section>
 
     <!-- 专辑精选区 -->
@@ -172,7 +225,7 @@
     <!-- 站长推荐专栏 -->
     <section class="theme-card" style="margin: 0 0 1.5rem 0; padding: 1rem; border-radius: 6px;">
         <h2 id="recommendTitle" style="font-size: 1.2rem; font-weight: 600; margin: 0 0 0.5rem 0;">站长推荐</h2>
-        <p id="recommendDesc" style="margin: 0 0 0.75rem 0; color: #5c4036; font-size: 0.95rem;">精选曲目，优先试听。</p>
+        <p id="recommendDesc" style="margin: 0 0 0.75rem 0; color: var(--footer-text); font-size: 0.95rem;">精选曲目，优先试听。</p>
         <ul id="recommendList" style="list-style: none; padding: 0; margin: 0;"></ul>
     </section>
 
@@ -180,15 +233,15 @@
     <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-bottom: 1rem;">
         <label id="searchLabel" for="searchInput" style="white-space: nowrap; min-width: 3rem;">搜索：</label>
         <input type="search" id="searchInput" placeholder="歌曲、艺术家、专辑或标签…" autocomplete="off"
-               style="padding: 0.25rem 0.5rem; font-size: 1rem; flex: 1 1 10rem; min-width: 8rem; border: 1px solid #d9b3a3; border-radius: 4px;">
+               style="padding: 0.25rem 0.5rem; font-size: 1rem; flex: 1 1 10rem; min-width: 8rem; border: 1px solid var(--input-border); border-radius: 4px; background: var(--card-bg); color: var(--text);">
 
         <label id="tagLabel" for="tagSelect" style="white-space: nowrap; min-width: 3rem;">标签：</label>
-        <select id="tagSelect" style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid #d9b3a3; border-radius: 4px; min-width: 7rem;">
+        <select id="tagSelect" style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid var(--input-border); border-radius: 4px; min-width: 7rem; background: var(--card-bg); color: var(--text);">
             <option value="all">全部</option>
         </select>
 
         <label id="albumLabel" for="albumSelect" style="white-space: nowrap; min-width: 3rem;">专辑：</label>
-        <select id="albumSelect" style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid #d9b3a3; border-radius: 4px; min-width: 7rem;">
+        <select id="albumSelect" style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid var(--input-border); border-radius: 4px; min-width: 7rem; background: var(--card-bg); color: var(--text);">
             <option value="all">全部</option>
         </select>
     </div>
@@ -196,25 +249,25 @@
     <!-- 歌曲主列表 -->
     <ul id="songList" style="list-style: none; padding: 0; margin: 0 0 1rem 0;"></ul>
 
-    <p id="emptyMessage" style="display: none; margin: 0 0 1rem 0; color: #666;">没有匹配的曲目。</p>
+    <p id="emptyMessage" style="display: none; margin: 0 0 1rem 0; color: var(--footer-text);">没有匹配的曲目。</p>
 
     <!-- 匿名反馈区块 -->
-    <section style="margin: 1.5rem 0; padding-top: 0.75rem; border-top: 1px solid #e8b4a0;" class="theme-footer">
+    <section style="margin: 1.5rem 0; padding-top: 0.75rem; border-top: 1px solid var(--footer-border);" class="theme-footer">
         <h2 id="feedbackTitle" style="font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem 0;">匿名反馈</h2>
         <form id="feedbackForm" action="https://formspree.io/f/maqajpop" method="POST"
               style="display: flex; flex-direction: column; gap: 0.5rem; max-width: 30rem;">
             <label id="feedbackLabel" for="feedbackMessage" style="font-size: 0.9rem;">留言（欢迎投稿新歌）：</label>
             <textarea id="feedbackMessage" name="message" rows="3" required
-                      style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid #d9b3a3; border-radius: 4px; resize: vertical;"></textarea>
+                      style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid var(--input-border); border-radius: 4px; resize: vertical; background: var(--card-bg); color: var(--text);"></textarea>
             <button id="feedbackSubmit" type="submit"
-                    style="align-self: flex-start; padding: 0.3rem 0.8rem; font-size: 0.9rem; border: 1px solid #d9b3a3; border-radius: 4px; background: #fff; cursor: pointer;">
+                    style="align-self: flex-start; padding: 0.3rem 0.8rem; font-size: 0.9rem; border: 1px solid var(--input-border); border-radius: 4px; background: var(--card-bg); color: var(--text); cursor: pointer;">
                 提交
             </button>
-            <p id="feedbackStatus" style="margin: 0; font-size: 0.9rem; color: #7a5a4e;"></p>
+            <p id="feedbackStatus" style="margin: 0; font-size: 0.9rem; color: var(--footer-text);"></p>
         </form>
     </section>
 
-    <footer class="theme-footer" style="margin-top: 1.5rem; padding-top: 0.75rem; border-top: 1px solid #e8b4a0; font-size: 0.9rem;">
+    <footer class="theme-footer" style="margin-top: 1.5rem; padding-top: 0.75rem; border-top: 1px solid var(--footer-border); font-size: 0.9rem;">
         <p id="footerText" style="margin: 0;">张凯轩爱音乐</p>
     </footer>
 
@@ -224,7 +277,7 @@
             <div class="modal-header">
                 <div>
                     <h3 id="modalAlbumTitle"></h3>
-                    <p id="modalAlbumArtist" style="margin: 0.25rem 0 0; color: #7a5a4e; font-size: 0.9rem;"></p>
+                    <p id="modalAlbumArtist" style="margin: 0.25rem 0 0; color: var(--footer-text); font-size: 0.9rem;"></p>
                 </div>
                 <button id="modalCloseBtn" class="modal-close" type="button">关闭</button>
             </div>
@@ -234,9 +287,7 @@
 
     <script>
         (function() {
-            // 专辑数据：封面图、名称、艺术家、曲目列表
-            // 请将 cover 换成真实专辑封面图片地址（可直接放仓库或外链）
-            // 请将曲目 src 换成实际音频直链
+            // 专辑数据
             const albums = [
                 {
                     title: "test",
@@ -261,7 +312,7 @@
                 }
             ];
 
-            // 主列表歌曲：包含普通歌曲和专辑曲目
+            // 普通歌曲
             const standaloneSongs = [
                 {
                     name: "Change My Mind",
@@ -286,7 +337,6 @@
                 }
             ];
 
-            // 合并主列表所需歌曲（普通 + 专辑）
             const allSongs = [
                 ...standaloneSongs,
                 ...albums.flatMap(a => a.songs)
@@ -308,10 +358,11 @@
                     emptyMessage: "没有匹配的曲目。",
                     footer: "张凯轩爱音乐",
                     toggle: "日本語",
+                    themeToggle: "极简主题",
                     newYearText: "🎉 新年快乐 · 张凯轩爱音乐 🎉",
                     changelogLink: "更新日志",
                     updateTitle: "最近更新",
-                    updateDesc: "2026 年 1 月 2 日：新增专辑封面功能（测试）；更新日志独立页面已上线。",
+                    updateDesc: "2026 年 1 月 2 日：新增专辑封面功能（测试）与主题切换；更新日志独立页面已上线。",
                     albumSectionTitle: "专辑",
                     recommendTitle: "站长推荐",
                     recommendDesc: "精选曲目，优先试听。",
@@ -336,10 +387,11 @@
                     emptyMessage: "一致する曲はありません。",
                     footer: "張凱軒は音楽が好き",
                     toggle: "中文",
+                    themeToggle: "ミニマルテーマ",
                     newYearText: "🎉 新年おめでとう · 張凱軒は音楽が好き 🎉",
                     changelogLink: "更新履歴",
                     updateTitle: "最近の更新",
-                    updateDesc: "2026年1月2日：アルバム機能を追加（テスト）；更新履歴ページを公開しました。",
+                    updateDesc: "2026年1月2日：アルバム機能（テスト）とテーマ切替を追加；更新履歴ページを公開しました。",
                     albumSectionTitle: "アルバム",
                     recommendTitle: "サイト管理者のおすすめ",
                     recommendDesc: "厳選曲。優先的に試聴できます。",
@@ -354,6 +406,7 @@
             };
 
             let currentLang = 'zh';
+            let currentTheme = 'warm'; // 'warm' 为默认新年主题，'minimal' 为极简主题
 
             const newYearTextEl = document.getElementById('newYearText');
             const changelogLinkEl = document.getElementById('changelogLink');
@@ -368,6 +421,7 @@
             const emptyMessageEl = document.getElementById('emptyMessage');
             const footerTextEl = document.getElementById('footerText');
             const langToggleEl = document.getElementById('langToggle');
+            const themeToggleEl = document.getElementById('themeToggle');
             const songListEl = document.getElementById('songList');
 
             const updateTitleEl = document.getElementById('updateTitle');
@@ -392,6 +446,20 @@
             const modalSongListEl = document.getElementById('modalSongList');
             const modalCloseBtnEl = document.getElementById('modalCloseBtn');
 
+            function applyTheme() {
+                if (currentTheme === 'minimal') {
+                    document.body.classList.add('theme-minimal');
+                } else {
+                    document.body.classList.remove('theme-minimal');
+                }
+                // 按钮文字：当前处于暖色主题时提示可切到极简；处于极简时提示可切回暖色
+                if (currentLang === 'zh') {
+                    themeToggleEl.textContent = currentTheme === 'minimal' ? '暖色主题' : '极简主题';
+                } else {
+                    themeToggleEl.textContent = currentTheme === 'minimal' ? '暖色テーマ' : 'ミニマルテーマ';
+                }
+            }
+
             function createSongItem(song) {
                 const li = document.createElement('li');
                 li.style.display = 'flex';
@@ -414,7 +482,7 @@
                 artistSpan.style.whiteSpace = 'nowrap';
                 artistSpan.style.overflow = 'hidden';
                 artistSpan.style.textOverflow = 'ellipsis';
-                artistSpan.style.color = '#7a5a4e';
+                artistSpan.style.color = 'var(--footer-text)';
 
                 const albumSpan = document.createElement('span');
                 albumSpan.textContent = song.album ? `《${song.album}》` : '';
@@ -422,7 +490,7 @@
                 albumSpan.style.whiteSpace = 'nowrap';
                 albumSpan.style.overflow = 'hidden';
                 albumSpan.style.textOverflow = 'ellipsis';
-                albumSpan.style.color = '#7a5a4e';
+                albumSpan.style.color = 'var(--footer-text)';
                 albumSpan.style.fontSize = '0.9rem';
 
                 const tagSpan = document.createElement('span');
@@ -431,7 +499,7 @@
                 tagSpan.style.whiteSpace = 'nowrap';
                 tagSpan.style.overflow = 'hidden';
                 tagSpan.style.textOverflow = 'ellipsis';
-                tagSpan.style.color = '#a33b2a';
+                tagSpan.style.color = 'var(--heading)';
                 tagSpan.style.fontSize = '0.9rem';
 
                 const audio = document.createElement('audio');
@@ -450,7 +518,6 @@
                 return li;
             }
 
-            // 渲染专辑封面墙
             function renderAlbumWall() {
                 albumWallEl.innerHTML = '';
                 albums.forEach(album => {
@@ -487,7 +554,6 @@
                 });
             }
 
-            // 打开专辑弹窗
             function openAlbumModal(album) {
                 modalAlbumTitleEl.textContent = album.title;
                 modalAlbumArtistEl.textContent = album.artist;
@@ -499,11 +565,9 @@
                 albumModalEl.setAttribute('aria-hidden', 'false');
             }
 
-            // 关闭专辑弹窗
             function closeAlbumModal() {
                 albumModalEl.classList.remove('open');
                 albumModalEl.setAttribute('aria-hidden', 'true');
-                // 停止弹窗内所有音频播放
                 modalSongListEl.querySelectorAll('audio').forEach(a => a.pause());
             }
 
@@ -622,6 +686,7 @@
                 feedbackStatusEl.textContent = '';
                 modalCloseBtnEl.textContent = t.modalClose;
 
+                applyTheme();
                 rebuildTagOptions();
                 rebuildAlbumOptions();
                 renderAlbumWall();
@@ -667,6 +732,11 @@
             langToggleEl.addEventListener('click', function() {
                 currentLang = currentLang === 'zh' ? 'ja' : 'zh';
                 applyLanguage();
+            });
+
+            themeToggleEl.addEventListener('click', function() {
+                currentTheme = currentTheme === 'warm' ? 'minimal' : 'warm';
+                applyTheme();
             });
 
             searchInputEl.addEventListener('input', renderList);
