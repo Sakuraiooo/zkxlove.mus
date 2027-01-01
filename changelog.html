@@ -189,7 +189,7 @@
             };
 
             let currentLang = 'zh';
-            let currentTheme = 'warm';
+            let currentTheme = localStorage.getItem('siteTheme') || 'warm';
 
             const changelogBannerTextEl = document.getElementById('changelogBannerText');
             const backHomeLinkEl = document.getElementById('backHomeLink');
@@ -201,15 +201,19 @@
             const logListEl = document.getElementById('logList');
 
             function applyTheme() {
-                if (currentTheme === 'minimal') {
-                    document.body.classList.add('theme-minimal');
-                } else {
-                    document.body.classList.remove('theme-minimal');
+                    if (currentTheme === 'minimal') {
+                        document.body.classList.add('theme-minimal');
+                    } else {
+                        document.body.classList.remove('theme-minimal');
+                    }
+                    localStorage.setItem('siteTheme', currentTheme); // 保存主题
+                    if (currentLang === 'zh') {
+                        themeToggleEl.textContent = currentTheme === 'minimal' ? '暖色主题' : '极简主题';
+                    } else {
+                        themeToggleEl.textContent = currentTheme === 'minimal' ? '暖色テーマ' : 'ミニマルテーマ';
+                    }
                 }
-                const t = texts[currentLang];
-                themeToggleEl.textContent = currentTheme === 'minimal' ? t.themeWarm : t.themeToggle;
-            }
-
+            
             function renderLogs() {
                 logListEl.innerHTML = '';
                 logs[currentLang].forEach(item => {
