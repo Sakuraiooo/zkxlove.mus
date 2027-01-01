@@ -406,7 +406,7 @@
             };
 
             let currentLang = 'zh';
-            let currentTheme = 'warm'; // 'warm' 为默认新年主题，'minimal' 为极简主题
+            let currentTheme = localStorage.getItem('siteTheme') || 'warm'; // 读取保存的主题
 
             const newYearTextEl = document.getElementById('newYearText');
             const changelogLinkEl = document.getElementById('changelogLink');
@@ -447,19 +447,19 @@
             const modalCloseBtnEl = document.getElementById('modalCloseBtn');
 
             function applyTheme() {
-                if (currentTheme === 'minimal') {
-                    document.body.classList.add('theme-minimal');
-                } else {
-                    document.body.classList.remove('theme-minimal');
+                    if (currentTheme === 'minimal') {
+                        document.body.classList.add('theme-minimal');
+                    } else {
+                        document.body.classList.remove('theme-minimal');
+                    }
+                    localStorage.setItem('siteTheme', currentTheme); // 保存主题
+                    if (currentLang === 'zh') {
+                        themeToggleEl.textContent = currentTheme === 'minimal' ? '暖色主题' : '极简主题';
+                    } else {
+                        themeToggleEl.textContent = currentTheme === 'minimal' ? '暖色テーマ' : 'ミニマルテーマ';
+                    }
                 }
-                // 按钮文字：当前处于暖色主题时提示可切到极简；处于极简时提示可切回暖色
-                if (currentLang === 'zh') {
-                    themeToggleEl.textContent = currentTheme === 'minimal' ? '暖色主题' : '极简主题';
-                } else {
-                    themeToggleEl.textContent = currentTheme === 'minimal' ? '暖色テーマ' : 'ミニマルテーマ';
-                }
-            }
-
+            
             function createSongItem(song) {
                 const li = document.createElement('li');
                 li.style.display = 'flex';
