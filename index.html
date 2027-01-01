@@ -16,12 +16,12 @@
         }
     </style>
 </head>
-<body style="font-family: system-ui, sans-serif; line-height: 1.5; padding: 1rem; max-width: 40rem; margin: 0 auto;">
+<body style="font-family: system-ui, sans-serif; line-height: 1.5; padding: 1rem; width: 100%; box-sizing: border-box;">
 
     <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
         <div>
             <h1 id="mainTitle" style="font-size: 1.5rem; font-weight: 600; margin: 0 0 0.25rem 0;">张凯轩爱音乐</h1>
-            <p id="subtitle" style="margin: 0 0 1rem 0; color: #333;">音乐列表。可按歌曲名或艺术家搜索。</p>
+            <p id="subtitle" style="margin: 0 0 1rem 0; color: #333;">音乐列表。可按歌曲名、艺术家或标签搜索筛选。</p>
         </div>
         <button id="langToggle" type="button"
                 style="padding: 0.3rem 0.6rem; font-size: 0.9rem; border: 1px solid #ccc; border-radius: 4px; background: #fff; cursor: pointer;">
@@ -31,8 +31,13 @@
 
     <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-bottom: 1rem;">
         <label id="searchLabel" for="searchInput" style="white-space: nowrap;">搜索：</label>
-        <input type="search" id="searchInput" placeholder="歌曲或艺术家…" autocomplete="off"
+        <input type="search" id="searchInput" placeholder="歌曲、艺术家或标签…" autocomplete="off"
                style="padding: 0.25rem 0.5rem; font-size: 1rem; flex: 1 1 10rem; min-width: 8rem; border: 1px solid #ccc; border-radius: 4px;">
+
+        <label id="tagLabel" for="tagSelect" style="white-space: nowrap;">标签：</label>
+        <select id="tagSelect" style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid #ccc; border-radius: 4px;">
+            <option value="all">全部</option>
+        </select>
     </div>
 
     <ul id="songList" style="list-style: none; padding: 0; margin: 0 0 1rem 0;"></ul>
@@ -45,21 +50,33 @@
 
     <script>
         (function() {
+            // 歌曲数据：新增 tags 数组
             const songs = [
                 {
                     name: "Change My Mind",
                     artist: "Altare",
+                    tags: ["电子", "流行"],
                     src: "https://cdn.dbimg.app/oDwk5Pe6.mp3"
                 }
+                {
+                    name: "III",
+                    artist: "Athletics",
+                    tags: ["氛围", "摇滚"],
+                    src: "https://cdn.dbimg.app/pv1ofn5t.mp3"
+                }
+                // 添加新歌示例：
+                // { name: "歌名", artist: "艺术家", tags: ["标签1", "标签2"], src: "https://..." }
             ];
 
             const i18n = {
                 zh: {
                     pageTitle: "张凯轩爱音乐",
                     mainTitle: "张凯轩爱音乐",
-                    subtitle: "音乐列表。可按歌曲名或艺术家搜索。",
+                    subtitle: "音乐列表。可按歌曲名、艺术家或标签搜索筛选。",
                     searchLabel: "搜索：",
-                    searchPlaceholder: "歌曲或艺术家…",
+                    searchPlaceholder: "歌曲、艺术家或标签…",
+                    tagLabel: "标签：",
+                    allTags: "全部",
                     emptyMessage: "没有匹配的曲目。",
                     footer: "张凯轩爱音乐",
                     toggle: "日本語"
@@ -67,9 +84,11 @@
                 ja: {
                     pageTitle: "張凱軒は音楽が好き",
                     mainTitle: "張凱軒は音楽が好き",
-                    subtitle: "曲リスト。曲名またはアーティストで検索できます。",
+                    subtitle: "曲リスト。曲名、アーティスト、タグで検索・絞り込みできます。",
                     searchLabel: "検索：",
-                    searchPlaceholder: "曲名またはアーティスト…",
+                    searchPlaceholder: "曲名、アーティスト、タグ…",
+                    tagLabel: "タグ：",
+                    allTags: "すべて",
                     emptyMessage: "一致する曲はありません。",
                     footer: "張凱軒は音楽が好き",
                     toggle: "中文"
@@ -82,11 +101,50 @@
             const subtitleEl = document.getElementById('subtitle');
             const searchLabelEl = document.getElementById('searchLabel');
             const searchInputEl = document.getElementById('searchInput');
+            const tagLabelEl = document.getElementById('tagLabel');
+            const tagSelectEl = document.getElementById('tagSelect');
             const emptyMessageEl = document.getElementById('emptyMessage');
             const footerTextEl = document.getElementById('footerText');
             const langToggleEl = document.getElementById('langToggle');
-
             const songListEl = document.getElementById('songList');
+
+            // 收集所有标签（去重）
+            function getAllTags() {
+                const set = new Set();
+                songs.forEach(song => {
+                    if (Array.isArray(song.tags)) {
+                        song.tags.forEach(tag => set.add(tag));
+                    }
+                });
+                return Array.from(set).sort((a, b) => a.localeCompare(b, 'zh'));
+            }
+
+            // 重建标签下拉框，保留当前选中值
+            function rebuildTagOptions() {
+                const currentValue = tagSelectEl.value || 'all';
+                const tags = getAllTags();
+                const allLabel = i18n[currentLang].allTags;
+
+                tagSelectEl.innerHTML = '';
+                const allOption = document.createElement('option');
+                allOption.value = 'all';
+                allOption.textContent = allLabel;
+                tagSelectEl.appendChild(allOption);
+
+                tags.forEach(tag => {
+                    const opt = document.createElement('option');
+                    opt.value = tag;
+                    opt.textContent = tag;
+                    tagSelectEl.appendChild(opt);
+                });
+
+                // 恢复之前的选择（如果还存在）
+                if (currentValue !== 'all' && tags.includes(currentValue)) {
+                    tagSelectEl.value = currentValue;
+                } else {
+                    tagSelectEl.value = 'all';
+                }
+            }
 
             function applyLanguage() {
                 const t = i18n[currentLang];
@@ -96,18 +154,30 @@
                 subtitleEl.textContent = t.subtitle;
                 searchLabelEl.textContent = t.searchLabel;
                 searchInputEl.placeholder = t.searchPlaceholder;
+                tagLabelEl.textContent = t.tagLabel;
                 emptyMessageEl.textContent = t.emptyMessage;
                 footerTextEl.textContent = t.footer;
                 langToggleEl.textContent = t.toggle;
+
+                rebuildTagOptions();
+                renderList();
             }
 
             function renderList() {
                 const searchTerm = searchInputEl.value.trim().toLowerCase();
+                const selectedTag = tagSelectEl.value;
 
                 const filtered = songs.filter(song => {
                     const nameMatch = song.name.toLowerCase().includes(searchTerm);
                     const artistMatch = song.artist && song.artist.toLowerCase().includes(searchTerm);
-                    return nameMatch || artistMatch;
+                    const tagMatch = Array.isArray(song.tags) &&
+                        song.tags.some(tag => tag.toLowerCase().includes(searchTerm));
+                    const searchMatch = nameMatch || artistMatch || tagMatch;
+
+                    const filterMatch = selectedTag === 'all' ||
+                        (Array.isArray(song.tags) && song.tags.includes(selectedTag));
+
+                    return searchMatch && filterMatch;
                 });
 
                 songListEl.innerHTML = '';
@@ -128,7 +198,10 @@
                     li.style.borderBottom = '1px solid #eee';
 
                     const nameSpan = document.createElement('span');
-                    nameSpan.textContent = song.artist ? `${song.name} — ${song.artist}` : song.name;
+                    const tagText = Array.isArray(song.tags) && song.tags.length
+                        ? ` [${song.tags.join(', ')}]`
+                        : '';
+                    nameSpan.textContent = (song.artist ? `${song.name} — ${song.artist}` : song.name) + tagText;
                     nameSpan.style.flex = '0 0 auto';
                     nameSpan.style.minWidth = '10rem';
 
@@ -151,9 +224,9 @@
             });
 
             searchInputEl.addEventListener('input', renderList);
+            tagSelectEl.addEventListener('change', renderList);
 
             applyLanguage();
-            renderList();
         })();
     </script>
 </body>
