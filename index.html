@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>张凯轩爱音乐</title>
     <style>
-        /* 悬停高亮：中性灰色 */
+        /* 基础悬停高亮 */
         a:hover, button:hover, input:hover, select:hover, textarea:hover, li:hover {
             background-color: #f0f0f0;
             outline: 1px solid #999;
@@ -15,26 +15,70 @@
             outline: 1px solid #999;
             outline-offset: 2px;
         }
+
+        /* 新年主题：暖色配色 */
+        body {
+            background-color: #fff8f3;
+            color: #3d2b24;
+        }
+        h1, h2 {
+            color: #a33b2a;
+        }
+        .theme-card {
+            background-color: #fffdfb;
+            border: 1px solid #e8b4a0;
+        }
+        .theme-banner {
+            background-color: #a33b2a;
+            color: #fff;
+        }
+        .theme-footer {
+            border-top-color: #e8b4a0;
+            color: #7a5a4e;
+        }
+        input, select, textarea, button {
+            border-color: #d9b3a3;
+        }
+        /* 悬停保持中性高亮，避免覆盖主题底色 */
+        button:hover, input:hover, select:hover, textarea:hover {
+            background-color: #f6e3dc;
+            outline-color: #a33b2a;
+        }
+        li:hover {
+            background-color: #fdf1eb;
+            outline-color: #e8b4a0;
+        }
     </style>
 </head>
 <body style="font-family: system-ui, sans-serif; line-height: 1.5; padding: 1rem; width: 100%; box-sizing: border-box;">
+
+    <!-- 新年主题横幅 -->
+    <div class="theme-banner" style="padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; text-align: center;">
+        <span id="newYearText" style="font-weight: 600;">🎉 新年快乐 · 张凯轩爱音乐 🎉</span>
+    </div>
 
     <!-- 顶部标题栏 -->
     <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
         <div>
             <h1 id="mainTitle" style="font-size: 1.5rem; font-weight: 600; margin: 0 0 0.25rem 0;">张凯轩爱音乐</h1>
-            <p id="subtitle" style="margin: 0 0 1rem 0; color: #333;">音乐列表。可按歌曲名、艺术家或标签搜索筛选。</p>
+            <p id="subtitle" style="margin: 0 0 1rem 0; color: #5c4036;">音乐列表。可按歌曲名、艺术家或标签搜索筛选。</p>
         </div>
         <button id="langToggle" type="button"
-                style="padding: 0.3rem 0.6rem; font-size: 0.9rem; border: 1px solid #ccc; border-radius: 4px; background: #fff; cursor: pointer;">
+                style="padding: 0.3rem 0.6rem; font-size: 0.9rem; border: 1px solid #d9b3a3; border-radius: 4px; background: #fff; cursor: pointer;">
             日本語
         </button>
     </div>
 
+    <!-- 最近更新 -->
+    <section class="theme-card" style="margin: 0 0 1.5rem 0; padding: 1rem; border-radius: 6px;">
+        <h2 id="updateTitle" style="font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem 0;">最近更新</h2>
+        <p id="updateDesc" style="margin: 0 0 0.5rem 0; color: #5c4036; font-size: 0.95rem;">2026 年 1 月 2 日：新增《On My Own》，并加入新年主题与最近更新栏目。</p>
+    </section>
+
     <!-- 站长推荐专栏 -->
-    <section style="margin: 0 0 1.5rem 0; padding: 1rem; border: 1px solid #ddd; border-radius: 6px; background-color: #fafafa;">
+    <section class="theme-card" style="margin: 0 0 1.5rem 0; padding: 1rem; border-radius: 6px;">
         <h2 id="recommendTitle" style="font-size: 1.2rem; font-weight: 600; margin: 0 0 0.5rem 0;">站长推荐</h2>
-        <p id="recommendDesc" style="margin: 0 0 0.75rem 0; color: #555; font-size: 0.95rem;">精选曲目，优先试听。</p>
+        <p id="recommendDesc" style="margin: 0 0 0.75rem 0; color: #5c4036; font-size: 0.95rem;">精选曲目，优先试听。</p>
         <ul id="recommendList" style="list-style: none; padding: 0; margin: 0;"></ul>
     </section>
 
@@ -42,10 +86,10 @@
     <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-bottom: 1rem;">
         <label id="searchLabel" for="searchInput" style="white-space: nowrap; min-width: 3rem;">搜索：</label>
         <input type="search" id="searchInput" placeholder="歌曲、艺术家或标签…" autocomplete="off"
-               style="padding: 0.25rem 0.5rem; font-size: 1rem; flex: 1 1 10rem; min-width: 8rem; border: 1px solid #ccc; border-radius: 4px;">
+               style="padding: 0.25rem 0.5rem; font-size: 1rem; flex: 1 1 10rem; min-width: 8rem; border: 1px solid #d9b3a3; border-radius: 4px;">
 
         <label id="tagLabel" for="tagSelect" style="white-space: nowrap; min-width: 3rem;">标签：</label>
-        <select id="tagSelect" style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid #ccc; border-radius: 4px; min-width: 7rem;">
+        <select id="tagSelect" style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid #d9b3a3; border-radius: 4px; min-width: 7rem;">
             <option value="all">全部</option>
         </select>
     </div>
@@ -56,22 +100,22 @@
     <p id="emptyMessage" style="display: none; margin: 0 0 1rem 0; color: #666;">没有匹配的曲目。</p>
 
     <!-- 匿名反馈区块 -->
-    <section style="margin: 1.5rem 0; padding-top: 0.75rem; border-top: 1px solid #ddd;">
+    <section style="margin: 1.5rem 0; padding-top: 0.75rem; border-top: 1px solid #e8b4a0;" class="theme-footer">
         <h2 id="feedbackTitle" style="font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem 0;">匿名反馈</h2>
         <form id="feedbackForm" action="https://formspree.io/f/maqajpop" method="POST"
               style="display: flex; flex-direction: column; gap: 0.5rem; max-width: 30rem;">
             <label id="feedbackLabel" for="feedbackMessage" style="font-size: 0.9rem;">留言（欢迎投稿新歌）：</label>
             <textarea id="feedbackMessage" name="message" rows="3" required
-                      style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid #ccc; border-radius: 4px; resize: vertical;"></textarea>
+                      style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid #d9b3a3; border-radius: 4px; resize: vertical;"></textarea>
             <button id="feedbackSubmit" type="submit"
-                    style="align-self: flex-start; padding: 0.3rem 0.8rem; font-size: 0.9rem; border: 1px solid #ccc; border-radius: 4px; background: #fff; cursor: pointer;">
+                    style="align-self: flex-start; padding: 0.3rem 0.8rem; font-size: 0.9rem; border: 1px solid #d9b3a3; border-radius: 4px; background: #fff; cursor: pointer;">
                 提交
             </button>
-            <p id="feedbackStatus" style="margin: 0; font-size: 0.9rem; color: #555;"></p>
+            <p id="feedbackStatus" style="margin: 0; font-size: 0.9rem; color: #7a5a4e;"></p>
         </form>
     </section>
 
-    <footer style="margin-top: 1.5rem; padding-top: 0.75rem; border-top: 1px solid #ddd; color: #555; font-size: 0.9rem;">
+    <footer class="theme-footer" style="margin-top: 1.5rem; padding-top: 0.75rem; border-top: 1px solid #e8b4a0; font-size: 0.9rem;">
         <p id="footerText" style="margin: 0;">张凯轩爱音乐</p>
     </footer>
 
@@ -112,6 +156,9 @@
                     emptyMessage: "没有匹配的曲目。",
                     footer: "张凯轩爱音乐",
                     toggle: "日本語",
+                    newYearText: "🎉 新年快乐 · 张凯轩爱音乐 🎉",
+                    updateTitle: "最近更新",
+                    updateDesc: "2026 年 1 月 2 日：新增《On My Own》，并加入新年主题与最近更新栏目。",
                     recommendTitle: "站长推荐",
                     recommendDesc: "精选曲目，优先试听。",
                     feedbackTitle: "匿名反馈",
@@ -132,6 +179,9 @@
                     emptyMessage: "一致する曲はありません。",
                     footer: "張凱軒は音楽が好き",
                     toggle: "中文",
+                    newYearText: "🎉 新年おめでとう · 張凱軒は音楽が好き 🎉",
+                    updateTitle: "最近の更新",
+                    updateDesc: "2026年1月2日：「On My Own」を追加し、新年テーマと更新情報を追加しました。",
                     recommendTitle: "サイト管理者のおすすめ",
                     recommendDesc: "厳選曲。優先的に試聴できます。",
                     feedbackTitle: "匿名フィードバック",
@@ -145,6 +195,7 @@
 
             let currentLang = 'zh';
 
+            const newYearTextEl = document.getElementById('newYearText');
             const mainTitleEl = document.getElementById('mainTitle');
             const subtitleEl = document.getElementById('subtitle');
             const searchLabelEl = document.getElementById('searchLabel');
@@ -156,6 +207,9 @@
             const langToggleEl = document.getElementById('langToggle');
             const songListEl = document.getElementById('songList');
 
+            const updateTitleEl = document.getElementById('updateTitle');
+            const updateDescEl = document.getElementById('updateDesc');
+
             const recommendTitleEl = document.getElementById('recommendTitle');
             const recommendDescEl = document.getElementById('recommendDesc');
             const recommendListEl = document.getElementById('recommendList');
@@ -166,7 +220,6 @@
             const feedbackStatusEl = document.getElementById('feedbackStatus');
             const feedbackFormEl = document.getElementById('feedbackForm');
 
-            // 统一歌曲条目：歌名 | 艺术家 | 标签 | 音频，全部横向对齐
             function createSongItem(song) {
                 const li = document.createElement('li');
                 li.style.display = 'flex';
@@ -189,7 +242,7 @@
                 artistSpan.style.whiteSpace = 'nowrap';
                 artistSpan.style.overflow = 'hidden';
                 artistSpan.style.textOverflow = 'ellipsis';
-                artistSpan.style.color = '#555';
+                artistSpan.style.color = '#7a5a4e';
 
                 const tagSpan = document.createElement('span');
                 tagSpan.textContent = Array.isArray(song.tags) ? `[${song.tags.join(', ')}]` : '';
@@ -197,7 +250,7 @@
                 tagSpan.style.whiteSpace = 'nowrap';
                 tagSpan.style.overflow = 'hidden';
                 tagSpan.style.textOverflow = 'ellipsis';
-                tagSpan.style.color = '#666';
+                tagSpan.style.color = '#a33b2a';
                 tagSpan.style.fontSize = '0.9rem';
 
                 const audio = document.createElement('audio');
@@ -262,6 +315,7 @@
                 const t = i18n[currentLang];
                 document.title = t.pageTitle;
                 document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'ja';
+                newYearTextEl.textContent = t.newYearText;
                 mainTitleEl.textContent = t.mainTitle;
                 subtitleEl.textContent = t.subtitle;
                 searchLabelEl.textContent = t.searchLabel;
@@ -270,6 +324,9 @@
                 emptyMessageEl.textContent = t.emptyMessage;
                 footerTextEl.textContent = t.footer;
                 langToggleEl.textContent = t.toggle;
+
+                updateTitleEl.textContent = t.updateTitle;
+                updateDescEl.textContent = t.updateDesc;
 
                 recommendTitleEl.textContent = t.recommendTitle;
                 recommendDescEl.textContent = t.recommendDesc;
