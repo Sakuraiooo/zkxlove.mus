@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>更新日志 · 张凯轩爱音乐</title>
+    <style>
+        a:hover, button:hover, li:hover {
+            background-color: #f0f0f0;
+            outline: 1px solid #999;
+            outline-offset: 2px;
+        }
+        body {
+            background-color: #fff8f3;
+            color: #3d2b24;
+        }
+        h1, h2 {
+            color: #a33b2a;
+        }
+        .theme-card {
+            background-color: #fffdfb;
+            border: 1px solid #e8b4a0;
+        }
+        .theme-banner {
+            background-color: #a33b2a;
+            color: #fff;
+        }
+        .theme-footer {
+            border-top-color: #e8b4a0;
+            color: #7a5a4e;
+        }
+        a {
+            color: #a33b2a;
+        }
+    </style>
+</head>
+<body style="font-family: system-ui, sans-serif; line-height: 1.5; padding: 1rem; width: 100%; box-sizing: border-box;">
+
+    <div class="theme-banner" style="padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+        <span id="changelogBannerText" style="font-weight: 600;">更新日志</span>
+        <a href="index.html" id="backHomeLink" style="color: #fff; text-decoration: underline; font-size: 0.9rem;">返回主页</a>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+        <div>
+            <h1 id="changelogTitle" style="font-size: 1.5rem; font-weight: 600; margin: 0 0 0.25rem 0;">更新日志</h1>
+            <p id="changelogSubtitle" style="margin: 0 0 1rem 0; color: #5c4036;">记录张凯轩爱音乐的每一次更新。</p>
+        </div>
+        <button id="langToggle" type="button"
+                style="padding: 0.3rem 0.6rem; font-size: 0.9rem; border: 1px solid #d9b3a3; border-radius: 4px; background: #fff; cursor: pointer;">
+            日本語
+        </button>
+    </div>
+
+    <section class="theme-card" style="padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+        <ul id="logList" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;"></ul>
+    </section>
+
+    <footer class="theme-footer" style="margin-top: 1.5rem; padding-top: 0.75rem; border-top: 1px solid #e8b4a0; font-size: 0.9rem;">
+        <p id="footerText" style="margin: 0;">张凯轩爱音乐</p>
+    </footer>
+
+    <script>
+        (function() {
+            const logs = {
+                zh: [
+                    {
+                        date: "2026-01-02",
+                        title: "增加专辑功能（测试）",
+                        desc: "增加专辑功能（测试）；更新日志独立页面已上线。"
+                    },
+                    {
+                        date: "2026-01-02",
+                        title: "视觉对齐与新年主题",
+                        desc: "统一歌名、艺术家、专辑、标签、音频控件的列宽与对齐；加入暖色新年主题与悬停高亮。"
+                    },
+                    {
+                        date: "2026-01-01",
+                        title: "匿名反馈与站长推荐",
+                        desc: "接入 Formspree 匿名反馈；新增站长推荐专栏；支持中日文切换。"
+                    }
+                ],
+                ja: [
+                    {
+                        date: "2026-01-02",
+                        title: "アルバム機能を追加（テスト）",
+                        desc: "アルバム機能を追加（テスト）；更新履歴ページを公開しました。"
+                    },
+                    {
+                        date: "2026-01-02",
+                        title: "レイアウト調整と新年テーマ",
+                        desc: "曲名、アーティスト、アルバム、タグ、音声コントロールの列幅と整列を統一；暖色の新年テーマとホバーハイライトを追加。"
+                    },
+                    {
+                        date: "2026-01-01",
+                        title: "匿名フィードバックとおすすめ",
+                        desc: "Formspree 匿名フィードバックを導入；サイト管理者おすすめ欄を追加；中日言語切替に対応。"
+                    }
+                ]
+            };
+
+            const texts = {
+                zh: {
+                    pageTitle: "更新日志 · 张凯轩爱音乐",
+                    banner: "📜 更新日志",
+                    back: "返回主页",
+                    title: "更新日志",
+                    subtitle: "记录张凯轩爱音乐的每一次更新。",
+                    footer: "张凯轩爱音乐",
+                    toggle: "日本語"
+                },
+                ja: {
+                    pageTitle: "更新履歴 · 張凱軒は音楽が好き",
+                    banner: "📜 更新履歴",
+                    back: "ホームへ戻る",
+                    title: "更新履歴",
+                    subtitle: "張凱軒は音楽が好きの更新記録。",
+                    footer: "張凱軒は音楽が好き",
+                    toggle: "中文"
+                }
+            };
+
+            let currentLang = 'zh';
+
+            const changelogBannerTextEl = document.getElementById('changelogBannerText');
+            const backHomeLinkEl = document.getElementById('backHomeLink');
+            const changelogTitleEl = document.getElementById('changelogTitle');
+            const changelogSubtitleEl = document.getElementById('changelogSubtitle');
+            const footerTextEl = document.getElementById('footerText');
+            const langToggleEl = document.getElementById('langToggle');
+            const logListEl = document.getElementById('logList');
+
+            function renderLogs() {
+                logListEl.innerHTML = '';
+                logs[currentLang].forEach(item => {
+                    const li = document.createElement('li');
+                    li.style.padding = '0.5rem 0';
+                    li.style.borderBottom = '1px solid #eee';
+
+                    const dateEl = document.createElement('div');
+                    dateEl.textContent = item.date;
+                    dateEl.style.fontSize = '0.85rem';
+                    dateEl.style.color = '#a33b2a';
+
+                    const titleEl = document.createElement('div');
+                    titleEl.textContent = item.title;
+                    titleEl.style.fontWeight = '600';
+                    titleEl.style.margin = '0.15rem 0';
+
+                    const descEl = document.createElement('div');
+                    descEl.textContent = item.desc;
+                    descEl.style.color = '#5c4036';
+                    descEl.style.fontSize = '0.95rem';
+
+                    li.appendChild(dateEl);
+                    li.appendChild(titleEl);
+                    li.appendChild(descEl);
+                    logListEl.appendChild(li);
+                });
+            }
+
+            function applyLanguage() {
+                const t = texts[currentLang];
+                document.title = t.pageTitle;
+                document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'ja';
+                changelogBannerTextEl.textContent = t.banner;
+                backHomeLinkEl.textContent = t.back;
+                changelogTitleEl.textContent = t.title;
+                changelogSubtitleEl.textContent = t.subtitle;
+                footerTextEl.textContent = t.footer;
+                langToggleEl.textContent = t.toggle;
+                renderLogs();
+            }
+
+            langToggleEl.addEventListener('click', function() {
+                currentLang = currentLang === 'zh' ? 'ja' : 'zh';
+                applyLanguage();
+            });
+
+            applyLanguage();
+        })();
+    </script>
+</body>
+</html>
