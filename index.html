@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>张凯轩爱音乐</title>
     <style>
-        a:hover, button:hover, input:hover, select:hover, li:hover {
+        /* 悬停高亮：中性灰色 */
+        a:hover, button:hover, input:hover, select:hover, textarea:hover, li:hover {
             background-color: #f0f0f0;
             outline: 1px solid #999;
             outline-offset: 2px;
@@ -18,6 +19,7 @@
 </head>
 <body style="font-family: system-ui, sans-serif; line-height: 1.5; padding: 1rem; width: 100%; box-sizing: border-box;">
 
+    <!-- 顶部标题栏 -->
     <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
         <div>
             <h1 id="mainTitle" style="font-size: 1.5rem; font-weight: 600; margin: 0 0 0.25rem 0;">张凯轩爱音乐</h1>
@@ -36,17 +38,19 @@
         <ul id="recommendList" style="list-style: none; padding: 0; margin: 0;"></ul>
     </section>
 
+    <!-- 搜索与标签筛选 -->
     <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-bottom: 1rem;">
-        <label id="searchLabel" for="searchInput" style="white-space: nowrap;">搜索：</label>
+        <label id="searchLabel" for="searchInput" style="white-space: nowrap; min-width: 3rem;">搜索：</label>
         <input type="search" id="searchInput" placeholder="歌曲、艺术家或标签…" autocomplete="off"
                style="padding: 0.25rem 0.5rem; font-size: 1rem; flex: 1 1 10rem; min-width: 8rem; border: 1px solid #ccc; border-radius: 4px;">
 
-        <label id="tagLabel" for="tagSelect" style="white-space: nowrap;">标签：</label>
-        <select id="tagSelect" style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid #ccc; border-radius: 4px;">
+        <label id="tagLabel" for="tagSelect" style="white-space: nowrap; min-width: 3rem;">标签：</label>
+        <select id="tagSelect" style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid #ccc; border-radius: 4px; min-width: 7rem;">
             <option value="all">全部</option>
         </select>
     </div>
 
+    <!-- 歌曲主列表 -->
     <ul id="songList" style="list-style: none; padding: 0; margin: 0 0 1rem 0;"></ul>
 
     <p id="emptyMessage" style="display: none; margin: 0 0 1rem 0; color: #666;">没有匹配的曲目。</p>
@@ -56,7 +60,7 @@
         <h2 id="feedbackTitle" style="font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem 0;">匿名反馈</h2>
         <form id="feedbackForm" action="https://formspree.io/f/maqajpop" method="POST"
               style="display: flex; flex-direction: column; gap: 0.5rem; max-width: 30rem;">
-            <label id="feedbackLabel" for="feedbackMessage" style="font-size: 0.9rem;">留言：</label>
+            <label id="feedbackLabel" for="feedbackMessage" style="font-size: 0.9rem;">留言（欢迎投稿新歌）：</label>
             <textarea id="feedbackMessage" name="message" rows="3" required
                       style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid #ccc; border-radius: 4px; resize: vertical;"></textarea>
             <button id="feedbackSubmit" type="submit"
@@ -85,7 +89,7 @@
                     artist: "Athletics",
                     tags: ["氛围", "摇滚", "流行"],
                     src: "https://cdn.dbimg.app/pv1ofn5t.mp3"
-                }, 
+                },
                 {
                     name: "On My Own",
                     artist: "Blitz Kids",
@@ -94,7 +98,6 @@
                 }
             ];
 
-            // 站长推荐：填入要推荐的歌曲名称（必须与上面 songs 中的 name 一致）
             const recommendedNames = ["On My Own"];
 
             const i18n = {
@@ -112,7 +115,7 @@
                     recommendTitle: "站长推荐",
                     recommendDesc: "精选曲目，优先试听。",
                     feedbackTitle: "匿名反馈",
-                    feedbackLabel: "留言：",
+                    feedbackLabel: "留言（欢迎投稿新歌）：",
                     feedbackSubmit: "提交",
                     feedbackSending: "提交中…",
                     feedbackSuccess: "已提交，感谢反馈。",
@@ -132,7 +135,7 @@
                     recommendTitle: "サイト管理者のおすすめ",
                     recommendDesc: "厳選曲。優先的に試聴できます。",
                     feedbackTitle: "匿名フィードバック",
-                    feedbackLabel: "メッセージ：",
+                    feedbackLabel: "メッセージ（新曲投稿歓迎）：",
                     feedbackSubmit: "送信",
                     feedbackSending: "送信中…",
                     feedbackSuccess: "送信しました。ありがとうございます。",
@@ -163,32 +166,51 @@
             const feedbackStatusEl = document.getElementById('feedbackStatus');
             const feedbackFormEl = document.getElementById('feedbackForm');
 
+            // 统一歌曲条目：歌名 | 艺术家 | 标签 | 音频，全部横向对齐
             function createSongItem(song) {
                 const li = document.createElement('li');
                 li.style.display = 'flex';
-                li.style.flexWrap = 'wrap';
+                li.style.flexWrap = 'nowrap';
                 li.style.alignItems = 'center';
-                li.style.gap = '0.5rem 1rem';
+                li.style.gap = '0.75rem';
                 li.style.padding = '0.5rem 0';
                 li.style.borderBottom = '1px solid #eee';
 
                 const nameSpan = document.createElement('span');
-                const tagText = Array.isArray(song.tags) && song.tags.length
-                    ? ` [${song.tags.join(', ')}]`
-                    : '';
-                nameSpan.textContent = (song.artist ? `${song.name} — ${song.artist}` : song.name) + tagText;
-                nameSpan.style.flex = '0 0 auto';
-                nameSpan.style.minWidth = '10rem';
+                nameSpan.textContent = song.name;
+                nameSpan.style.flex = '0 0 12rem';
+                nameSpan.style.whiteSpace = 'nowrap';
+                nameSpan.style.overflow = 'hidden';
+                nameSpan.style.textOverflow = 'ellipsis';
+
+                const artistSpan = document.createElement('span');
+                artistSpan.textContent = song.artist || '';
+                artistSpan.style.flex = '0 0 8rem';
+                artistSpan.style.whiteSpace = 'nowrap';
+                artistSpan.style.overflow = 'hidden';
+                artistSpan.style.textOverflow = 'ellipsis';
+                artistSpan.style.color = '#555';
+
+                const tagSpan = document.createElement('span');
+                tagSpan.textContent = Array.isArray(song.tags) ? `[${song.tags.join(', ')}]` : '';
+                tagSpan.style.flex = '0 0 10rem';
+                tagSpan.style.whiteSpace = 'nowrap';
+                tagSpan.style.overflow = 'hidden';
+                tagSpan.style.textOverflow = 'ellipsis';
+                tagSpan.style.color = '#666';
+                tagSpan.style.fontSize = '0.9rem';
 
                 const audio = document.createElement('audio');
                 audio.controls = true;
-                audio.preload = 'none';
+                audio.preload = 'metadata';
                 audio.src = song.src;
-                audio.style.flex = '1 1 auto';
+                audio.style.flex = '1 1 16rem';
                 audio.style.minWidth = '14rem';
                 audio.style.height = '2.2rem';
 
                 li.appendChild(nameSpan);
+                li.appendChild(artistSpan);
+                li.appendChild(tagSpan);
                 li.appendChild(audio);
                 return li;
             }
