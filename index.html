@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>张凯宸爱音乐 · 列表 / 搜索 / 筛选</title>
+    <!-- 内联样式：基础对齐 + 鼠标高亮，无红色主题，无外部 CSS -->
+    <style>
+        /* 鼠标悬停高亮：中性灰色背景，无主题色 */
+        a:hover, button:hover, input:hover, select:hover, li:hover {
+            background-color: #f0f0f0;
+            outline: 1px solid #999;
+            outline-offset: 2px;
+        }
+        audio:hover {
+            outline: 1px solid #999;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body style="font-family: system-ui, sans-serif; line-height: 1.5; padding: 1rem; max-width: 40rem; margin: 0 auto;">
+
+    <h1 style="font-size: 1.5rem; font-weight: 600; margin: 0 0 0.25rem 0;">张凯宸爱音乐</h1>
+    <p style="margin: 0 0 1rem 0; color: #333;">音乐列表。可按名称搜索，或按类别筛选。</p>
+
+    <!-- 搜索与筛选控件：横向对齐，间距一致 -->
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-bottom: 1rem;">
+        <label for="searchInput" style="white-space: nowrap;">搜索曲目：</label>
+        <input type="search" id="searchInput" placeholder="输入名称…" autocomplete="off"
+               style="padding: 0.25rem 0.5rem; font-size: 1rem; flex: 1 1 10rem; min-width: 8rem; border: 1px solid #ccc; border-radius: 4px;">
+
+        <label for="filterSelect" style="white-space: nowrap;">筛选类别：</label>
+        <select id="filterSelect" style="padding: 0.25rem 0.5rem; font-size: 1rem; flex: 0 1 auto; border: 1px solid #ccc; border-radius: 4px;">
+            <option value="all">全部</option>
+            <option value="钢琴">钢琴</option>
+            <option value="轻音乐">轻音乐</option>
+            <option value="氛围">氛围</option>
+            <option value="器乐">器乐</option>
+            <option value="节奏">节奏</option>
+        </select>
+    </div>
+
+    <!-- 歌曲列表：每个条目横向对齐，名称与音频控件基线对齐 -->
+    <ul id="songList" style="list-style: none; padding: 0; margin: 0 0 1rem 0;"></ul>
+
+    <!-- 无结果提示（默认隐藏） -->
+    <p id="emptyMessage" style="display: none; margin: 0 0 1rem 0; color: #666;">没有匹配的曲目。</p>
+
+    <footer style="margin-top: 1.5rem; padding-top: 0.75rem; border-top: 1px solid #ddd; color: #555; font-size: 0.9rem;">
+        <p style="margin: 0;">张凯宸爱音乐 — 仅供个人聆听。</p>
+    </footer>
+
+    <!-- 功能脚本：纯原生 JS -->
+    <script>
+        (function() {
+            const songs = [
+                { name: "钢琴小品", category: "钢琴", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+                { name: "轻音乐片段", category: "轻音乐", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
+                { name: "氛围片段", category: "氛围", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
+                { name: "器乐短章", category: "器乐", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
+                { name: "节奏练习", category: "节奏", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" },
+                { name: "钢琴练习曲", category: "钢琴", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3" },
+                { name: "轻音乐 II", category: "轻音乐", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3" },
+                { name: "氛围长音", category: "氛围", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" }
+            ];
+
+            const songListEl = document.getElementById('songList');
+            const searchInput = document.getElementById('searchInput');
+            const filterSelect = document.getElementById('filterSelect');
+            const emptyMessage = document.getElementById('emptyMessage');
+
+            function renderList() {
+                const searchTerm = searchInput.value.trim().toLowerCase();
+                const filterValue = filterSelect.value;
+
+                const filtered = songs.filter(song => {
+                    const nameMatch = song.name.toLowerCase().includes(searchTerm);
+                    const categoryMatch = (filterValue === 'all') || (song.category === filterValue);
+                    return nameMatch && categoryMatch;
+                });
+
+                songListEl.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    emptyMessage.style.display = 'block';
+                } else {
+                    emptyMessage.style.display = 'none';
+                }
+
+                filtered.forEach(song => {
+                    const li = document.createElement('li');
+                    li.style.display = 'flex';
+                    li.style.flexWrap = 'wrap';
+                    li.style.alignItems = 'center';
+                    li.style.gap = '0.5rem 1rem';
+                    li.style.padding = '0.5rem 0';
+                    li.style.borderBottom = '1px solid #eee';
+
+                    const nameSpan = document.createElement('span');
+                    nameSpan.textContent = song.name + ' [' + song.category + ']';
+                    nameSpan.style.flex = '0 0 auto';
+                    nameSpan.style.minWidth = '10rem';
+
+                    const audio = document.createElement('audio');
+                    audio.controls = true;
+                    audio.src = song.src;
+                    audio.style.flex = '1 1 auto';
+                    audio.style.minWidth = '14rem';
+                    audio.style.height = '2.2rem';
+
+                    li.appendChild(nameSpan);
+                    li.appendChild(audio);
+                    songListEl.appendChild(li);
+                });
+            }
+
+            searchInput.addEventListener('input', renderList);
+            filterSelect.addEventListener('change', renderList);
+
+            renderList();
+        })();
+    </script>
+</body>
+</html>
