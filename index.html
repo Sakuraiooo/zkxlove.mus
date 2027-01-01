@@ -18,37 +18,91 @@
 </head>
 <body style="font-family: system-ui, sans-serif; line-height: 1.5; padding: 1rem; max-width: 40rem; margin: 0 auto;">
 
-    <h1 style="font-size: 1.5rem; font-weight: 600; margin: 0 0 0.25rem 0;">张凯轩爱音乐</h1>
-    <p style="margin: 0 0 1rem 0; color: #333;">音乐列表。可按歌曲名或艺术家搜索。</p>
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+        <div>
+            <h1 id="mainTitle" style="font-size: 1.5rem; font-weight: 600; margin: 0 0 0.25rem 0;">张凯轩爱音乐</h1>
+            <p id="subtitle" style="margin: 0 0 1rem 0; color: #333;">音乐列表。可按歌曲名或艺术家搜索。</p>
+        </div>
+        <button id="langToggle" type="button"
+                style="padding: 0.3rem 0.6rem; font-size: 0.9rem; border: 1px solid #ccc; border-radius: 4px; background: #fff; cursor: pointer;">
+            日本語
+        </button>
+    </div>
 
     <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-bottom: 1rem;">
-        <label for="searchInput" style="white-space: nowrap;">搜索：</label>
+        <label id="searchLabel" for="searchInput" style="white-space: nowrap;">搜索：</label>
         <input type="search" id="searchInput" placeholder="歌曲或艺术家…" autocomplete="off"
                style="padding: 0.25rem 0.5rem; font-size: 1rem; flex: 1 1 10rem; min-width: 8rem; border: 1px solid #ccc; border-radius: 4px;">
     </div>
 
     <ul id="songList" style="list-style: none; padding: 0; margin: 0 0 1rem 0;"></ul>
 
-    <p id="emptyMessage" style="display: none; margin: 0 0 1rem 0; color: #666;">OOPS！没有匹配的曲目。</p
+    <p id="emptyMessage" style="display: none; margin: 0 0 1rem 0; color: #666;">没有匹配的曲目。</p>
+
+    <footer style="margin-top: 1.5rem; padding-top: 0.75rem; border-top: 1px solid #ddd; color: #555; font-size: 0.9rem;">
+        <p id="footerText" style="margin: 0;">张凯轩爱音乐</p>
+    </footer>
 
     <script>
         (function() {
             const songs = [
                 {
-                    name: "change my mind",
+                    name: "Change My Mind",
                     artist: "Altare",
                     src: "https://cdn.dbimg.app/oDwk5Pe6.mp3"
                 }
-                // 继续添加：
-                // { name: "歌名", artist: "艺术家", src: "https://..." }
             ];
 
+            const i18n = {
+                zh: {
+                    pageTitle: "张凯轩爱音乐",
+                    mainTitle: "张凯轩爱音乐",
+                    subtitle: "音乐列表。可按歌曲名或艺术家搜索。",
+                    searchLabel: "搜索：",
+                    searchPlaceholder: "歌曲或艺术家…",
+                    emptyMessage: "没有匹配的曲目。",
+                    footer: "张凯轩爱音乐",
+                    toggle: "日本語"
+                },
+                ja: {
+                    pageTitle: "張凱軒は音楽が好き",
+                    mainTitle: "張凱軒は音楽が好き",
+                    subtitle: "曲リスト。曲名またはアーティストで検索できます。",
+                    searchLabel: "検索：",
+                    searchPlaceholder: "曲名またはアーティスト…",
+                    emptyMessage: "一致する曲はありません。",
+                    footer: "張凱軒は音楽が好き",
+                    toggle: "中文"
+                }
+            };
+
+            let currentLang = 'zh';
+
+            const mainTitleEl = document.getElementById('mainTitle');
+            const subtitleEl = document.getElementById('subtitle');
+            const searchLabelEl = document.getElementById('searchLabel');
+            const searchInputEl = document.getElementById('searchInput');
+            const emptyMessageEl = document.getElementById('emptyMessage');
+            const footerTextEl = document.getElementById('footerText');
+            const langToggleEl = document.getElementById('langToggle');
+
             const songListEl = document.getElementById('songList');
-            const searchInput = document.getElementById('searchInput');
-            const emptyMessage = document.getElementById('emptyMessage');
+
+            function applyLanguage() {
+                const t = i18n[currentLang];
+                document.title = t.pageTitle;
+                document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'ja';
+                mainTitleEl.textContent = t.mainTitle;
+                subtitleEl.textContent = t.subtitle;
+                searchLabelEl.textContent = t.searchLabel;
+                searchInputEl.placeholder = t.searchPlaceholder;
+                emptyMessageEl.textContent = t.emptyMessage;
+                footerTextEl.textContent = t.footer;
+                langToggleEl.textContent = t.toggle;
+            }
 
             function renderList() {
-                const searchTerm = searchInput.value.trim().toLowerCase();
+                const searchTerm = searchInputEl.value.trim().toLowerCase();
 
                 const filtered = songs.filter(song => {
                     const nameMatch = song.name.toLowerCase().includes(searchTerm);
@@ -59,9 +113,9 @@
                 songListEl.innerHTML = '';
 
                 if (filtered.length === 0) {
-                    emptyMessage.style.display = 'block';
+                    emptyMessageEl.style.display = 'block';
                 } else {
-                    emptyMessage.style.display = 'none';
+                    emptyMessageEl.style.display = 'none';
                 }
 
                 filtered.forEach(song => {
@@ -91,7 +145,14 @@
                 });
             }
 
-            searchInput.addEventListener('input', renderList);
+            langToggleEl.addEventListener('click', function() {
+                currentLang = currentLang === 'zh' ? 'ja' : 'zh';
+                applyLanguage();
+            });
+
+            searchInputEl.addEventListener('input', renderList);
+
+            applyLanguage();
             renderList();
         })();
     </script>
