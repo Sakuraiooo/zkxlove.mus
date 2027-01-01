@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>张凯轩爱音乐</title>
     <style>
-        /* 基础悬停高亮 */
         a:hover, button:hover, input:hover, select:hover, textarea:hover, li:hover {
             background-color: #f0f0f0;
             outline: 1px solid #999;
@@ -15,8 +14,6 @@
             outline: 1px solid #999;
             outline-offset: 2px;
         }
-
-        /* 新年主题：暖色配色 */
         body {
             background-color: #fff8f3;
             color: #3d2b24;
@@ -39,7 +36,6 @@
         input, select, textarea, button {
             border-color: #d9b3a3;
         }
-        /* 悬停保持中性高亮，避免覆盖主题底色 */
         button:hover, input:hover, select:hover, textarea:hover {
             background-color: #f6e3dc;
             outline-color: #a33b2a;
@@ -48,20 +44,112 @@
             background-color: #fdf1eb;
             outline-color: #e8b4a0;
         }
+        a {
+            color: #a33b2a;
+        }
+
+        /* 专辑封面卡片 */
+        .album-cover-card {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            width: 160px;
+            cursor: pointer;
+            padding: 0.75rem;
+            border: 1px solid #e8b4a0;
+            border-radius: 6px;
+            background: #fffdfb;
+            transition: background 0.15s;
+        }
+        .album-cover-card:hover {
+            background: #fdf1eb;
+        }
+        .album-cover-card img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid #e8b4a0;
+        }
+        .album-cover-card .album-name {
+            margin-top: 0.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+        .album-cover-card .album-artist {
+            font-size: 0.8rem;
+            color: #7a5a4e;
+            text-align: center;
+        }
+
+        /* 弹窗遮罩 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(61, 43, 36, 0.45);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        /* 弹窗主体 */
+        .modal-box {
+            background: #fffdfb;
+            border: 1px solid #e8b4a0;
+            border-radius: 8px;
+            max-width: 620px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 1.25rem;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.15rem;
+            color: #a33b2a;
+        }
+        .modal-close {
+            border: 1px solid #d9b3a3;
+            border-radius: 4px;
+            background: #fff;
+            cursor: pointer;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        .modal-close:hover {
+            background: #f6e3dc;
+            outline: 1px solid #a33b2a;
+            outline-offset: 2px;
+        }
     </style>
 </head>
 <body style="font-family: system-ui, sans-serif; line-height: 1.5; padding: 1rem; width: 100%; box-sizing: border-box;">
 
     <!-- 新年主题横幅 -->
-    <div class="theme-banner" style="padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; text-align: center;">
-        <span id="newYearText" style="font-weight: 600;">🎉 新年快乐 · 张凯轩爱音乐 🎉</span>
+    <div class="theme-banner" style="padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+        <span id="newYearText" style="font-weight: 600; flex: 1; text-align: center;">🎉 新年快乐 · 张凯轩爱音乐 🎉</span>
+        <a href="changelog.html" id="changelogLink" style="color: #fff; text-decoration: underline; white-space: nowrap; font-size: 0.9rem;">更新日志</a>
     </div>
 
     <!-- 顶部标题栏 -->
     <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
         <div>
             <h1 id="mainTitle" style="font-size: 1.5rem; font-weight: 600; margin: 0 0 0.25rem 0;">张凯轩爱音乐</h1>
-            <p id="subtitle" style="margin: 0 0 1rem 0; color: #5c4036;">音乐列表。可按歌曲名、艺术家或标签搜索筛选。</p>
+            <p id="subtitle" style="margin: 0 0 1rem 0; color: #5c4036;">音乐列表。可按歌曲名、艺术家、专辑或标签搜索筛选。</p>
         </div>
         <button id="langToggle" type="button"
                 style="padding: 0.3rem 0.6rem; font-size: 0.9rem; border: 1px solid #d9b3a3; border-radius: 4px; background: #fff; cursor: pointer;">
@@ -72,7 +160,13 @@
     <!-- 最近更新 -->
     <section class="theme-card" style="margin: 0 0 1.5rem 0; padding: 1rem; border-radius: 6px;">
         <h2 id="updateTitle" style="font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem 0;">最近更新</h2>
-        <p id="updateDesc" style="margin: 0 0 0.5rem 0; color: #5c4036; font-size: 0.95rem;">2026 年 1 月 2 日：新增《On My Own》，并加入新年主题与最近更新栏目。</p>
+        <p id="updateDesc" style="margin: 0; color: #5c4036; font-size: 0.95rem;">2026 年 1 月 2 日：新增专辑封面功能（测试）；更新日志独立页面已上线。</p>
+    </section>
+
+    <!-- 专辑精选区 -->
+    <section class="theme-card" style="margin: 0 0 1.5rem 0; padding: 1rem; border-radius: 6px;">
+        <h2 id="albumSectionTitle" style="font-size: 1.2rem; font-weight: 600; margin: 0 0 0.75rem 0;">专辑</h2>
+        <div id="albumWall" style="display: flex; flex-wrap: wrap; gap: 1rem;"></div>
     </section>
 
     <!-- 站长推荐专栏 -->
@@ -85,11 +179,16 @@
     <!-- 搜索与标签筛选 -->
     <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-bottom: 1rem;">
         <label id="searchLabel" for="searchInput" style="white-space: nowrap; min-width: 3rem;">搜索：</label>
-        <input type="search" id="searchInput" placeholder="歌曲、艺术家或标签…" autocomplete="off"
+        <input type="search" id="searchInput" placeholder="歌曲、艺术家、专辑或标签…" autocomplete="off"
                style="padding: 0.25rem 0.5rem; font-size: 1rem; flex: 1 1 10rem; min-width: 8rem; border: 1px solid #d9b3a3; border-radius: 4px;">
 
         <label id="tagLabel" for="tagSelect" style="white-space: nowrap; min-width: 3rem;">标签：</label>
         <select id="tagSelect" style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid #d9b3a3; border-radius: 4px; min-width: 7rem;">
+            <option value="all">全部</option>
+        </select>
+
+        <label id="albumLabel" for="albumSelect" style="white-space: nowrap; min-width: 3rem;">专辑：</label>
+        <select id="albumSelect" style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid #d9b3a3; border-radius: 4px; min-width: 7rem;">
             <option value="all">全部</option>
         </select>
     </div>
@@ -119,27 +218,78 @@
         <p id="footerText" style="margin: 0;">张凯轩爱音乐</p>
     </footer>
 
+    <!-- 专辑弹窗 -->
+    <div id="albumModal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalAlbumTitle">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modalAlbumTitle"></h3>
+                    <p id="modalAlbumArtist" style="margin: 0.25rem 0 0; color: #7a5a4e; font-size: 0.9rem;"></p>
+                </div>
+                <button id="modalCloseBtn" class="modal-close" type="button">关闭</button>
+            </div>
+            <ul id="modalSongList" style="list-style: none; padding: 0; margin: 0;"></ul>
+        </div>
+    </div>
+
     <script>
         (function() {
-            const songs = [
+            // 专辑数据：封面图、名称、艺术家、曲目列表
+            // 请将 cover 换成真实专辑封面图片地址（可直接放仓库或外链）
+            // 请将曲目 src 换成实际音频直链
+            const albums = [
+                {
+                    title: "test",
+                    artist: "棍母",
+                    cover: "https://placehold.co/300x300/a33b2a/fff?text=test",
+                    songs: [
+                        {
+                            name: "test",
+                            artist: "棍母",
+                            album: "test",
+                            tags: ["测试"],
+                            src: "https://cdn.dbimg.app/替换为test.mp3"
+                        },
+                        {
+                            name: "曲目 2",
+                            artist: "棍母",
+                            album: "test",
+                            tags: ["测试"],
+                            src: "https://cdn.dbimg.app/替换为曲目2.mp3"
+                        }
+                    ]
+                }
+            ];
+
+            // 主列表歌曲：包含普通歌曲和专辑曲目
+            const standaloneSongs = [
                 {
                     name: "Change My Mind",
                     artist: "Altare",
+                    album: "",
                     tags: ["电子", "流行"],
                     src: "https://cdn.dbimg.app/oDwk5Pe6.mp3"
                 },
                 {
                     name: "III",
                     artist: "Athletics",
+                    album: "",
                     tags: ["氛围", "摇滚", "流行"],
                     src: "https://cdn.dbimg.app/pv1ofn5t.mp3"
                 },
                 {
                     name: "On My Own",
                     artist: "Blitz Kids",
+                    album: "",
                     tags: ["摇滚"],
                     src: "https://cdn.dbimg.app/mS6rdWYi.mp3"
                 }
+            ];
+
+            // 合并主列表所需歌曲（普通 + 专辑）
+            const allSongs = [
+                ...standaloneSongs,
+                ...albums.flatMap(a => a.songs)
             ];
 
             const recommendedNames = ["On My Own"];
@@ -148,17 +298,21 @@
                 zh: {
                     pageTitle: "张凯轩爱音乐",
                     mainTitle: "张凯轩爱音乐",
-                    subtitle: "音乐列表。可按歌曲名、艺术家或标签搜索筛选。",
+                    subtitle: "音乐列表。可按歌曲名、艺术家、专辑或标签搜索筛选。",
                     searchLabel: "搜索：",
-                    searchPlaceholder: "歌曲、艺术家或标签…",
+                    searchPlaceholder: "歌曲、艺术家、专辑或标签…",
                     tagLabel: "标签：",
+                    albumLabel: "专辑：",
                     allTags: "全部",
+                    allAlbums: "全部",
                     emptyMessage: "没有匹配的曲目。",
                     footer: "张凯轩爱音乐",
                     toggle: "日本語",
                     newYearText: "🎉 新年快乐 · 张凯轩爱音乐 🎉",
+                    changelogLink: "更新日志",
                     updateTitle: "最近更新",
-                    updateDesc: "2026 年 1 月 2 日：新增《On My Own》，并加入新年主题与最近更新栏目。",
+                    updateDesc: "2026 年 1 月 2 日：新增专辑封面功能（测试）；更新日志独立页面已上线。",
+                    albumSectionTitle: "专辑",
                     recommendTitle: "站长推荐",
                     recommendDesc: "精选曲目，优先试听。",
                     feedbackTitle: "匿名反馈",
@@ -166,22 +320,27 @@
                     feedbackSubmit: "提交",
                     feedbackSending: "提交中…",
                     feedbackSuccess: "已提交，感谢反馈。",
-                    feedbackError: "提交失败，请稍后再试。"
+                    feedbackError: "提交失败，请稍后再试。",
+                    modalClose: "关闭"
                 },
                 ja: {
                     pageTitle: "張凱軒は音楽が好き",
                     mainTitle: "張凱軒は音楽が好き",
-                    subtitle: "曲リスト。曲名、アーティスト、タグで検索・絞り込みできます。",
+                    subtitle: "曲リスト。曲名、アーティスト、アルバム、タグで検索・絞り込みできます。",
                     searchLabel: "検索：",
-                    searchPlaceholder: "曲名、アーティスト、タグ…",
+                    searchPlaceholder: "曲名、アーティスト、アルバム、タグ…",
                     tagLabel: "タグ：",
+                    albumLabel: "アルバム：",
                     allTags: "すべて",
+                    allAlbums: "すべて",
                     emptyMessage: "一致する曲はありません。",
                     footer: "張凱軒は音楽が好き",
                     toggle: "中文",
                     newYearText: "🎉 新年おめでとう · 張凱軒は音楽が好き 🎉",
+                    changelogLink: "更新履歴",
                     updateTitle: "最近の更新",
-                    updateDesc: "2026年1月2日：「On My Own」を追加し、新年テーマと更新情報を追加しました。",
+                    updateDesc: "2026年1月2日：アルバム機能を追加（テスト）；更新履歴ページを公開しました。",
+                    albumSectionTitle: "アルバム",
                     recommendTitle: "サイト管理者のおすすめ",
                     recommendDesc: "厳選曲。優先的に試聴できます。",
                     feedbackTitle: "匿名フィードバック",
@@ -189,19 +348,23 @@
                     feedbackSubmit: "送信",
                     feedbackSending: "送信中…",
                     feedbackSuccess: "送信しました。ありがとうございます。",
-                    feedbackError: "送信に失敗しました。後でもう一度お試しください。"
+                    feedbackError: "送信に失敗しました。後でもう一度お試しください。",
+                    modalClose: "閉じる"
                 }
             };
 
             let currentLang = 'zh';
 
             const newYearTextEl = document.getElementById('newYearText');
+            const changelogLinkEl = document.getElementById('changelogLink');
             const mainTitleEl = document.getElementById('mainTitle');
             const subtitleEl = document.getElementById('subtitle');
             const searchLabelEl = document.getElementById('searchLabel');
             const searchInputEl = document.getElementById('searchInput');
             const tagLabelEl = document.getElementById('tagLabel');
             const tagSelectEl = document.getElementById('tagSelect');
+            const albumLabelEl = document.getElementById('albumLabel');
+            const albumSelectEl = document.getElementById('albumSelect');
             const emptyMessageEl = document.getElementById('emptyMessage');
             const footerTextEl = document.getElementById('footerText');
             const langToggleEl = document.getElementById('langToggle');
@@ -209,6 +372,9 @@
 
             const updateTitleEl = document.getElementById('updateTitle');
             const updateDescEl = document.getElementById('updateDesc');
+
+            const albumSectionTitleEl = document.getElementById('albumSectionTitle');
+            const albumWallEl = document.getElementById('albumWall');
 
             const recommendTitleEl = document.getElementById('recommendTitle');
             const recommendDescEl = document.getElementById('recommendDesc');
@@ -219,6 +385,12 @@
             const feedbackSubmitEl = document.getElementById('feedbackSubmit');
             const feedbackStatusEl = document.getElementById('feedbackStatus');
             const feedbackFormEl = document.getElementById('feedbackForm');
+
+            const albumModalEl = document.getElementById('albumModal');
+            const modalAlbumTitleEl = document.getElementById('modalAlbumTitle');
+            const modalAlbumArtistEl = document.getElementById('modalAlbumArtist');
+            const modalSongListEl = document.getElementById('modalSongList');
+            const modalCloseBtnEl = document.getElementById('modalCloseBtn');
 
             function createSongItem(song) {
                 const li = document.createElement('li');
@@ -244,9 +416,18 @@
                 artistSpan.style.textOverflow = 'ellipsis';
                 artistSpan.style.color = '#7a5a4e';
 
+                const albumSpan = document.createElement('span');
+                albumSpan.textContent = song.album ? `《${song.album}》` : '';
+                albumSpan.style.flex = '0 0 8rem';
+                albumSpan.style.whiteSpace = 'nowrap';
+                albumSpan.style.overflow = 'hidden';
+                albumSpan.style.textOverflow = 'ellipsis';
+                albumSpan.style.color = '#7a5a4e';
+                albumSpan.style.fontSize = '0.9rem';
+
                 const tagSpan = document.createElement('span');
                 tagSpan.textContent = Array.isArray(song.tags) ? `[${song.tags.join(', ')}]` : '';
-                tagSpan.style.flex = '0 0 10rem';
+                tagSpan.style.flex = '0 0 8rem';
                 tagSpan.style.whiteSpace = 'nowrap';
                 tagSpan.style.overflow = 'hidden';
                 tagSpan.style.textOverflow = 'ellipsis';
@@ -263,14 +444,82 @@
 
                 li.appendChild(nameSpan);
                 li.appendChild(artistSpan);
+                li.appendChild(albumSpan);
                 li.appendChild(tagSpan);
                 li.appendChild(audio);
                 return li;
             }
 
+            // 渲染专辑封面墙
+            function renderAlbumWall() {
+                albumWallEl.innerHTML = '';
+                albums.forEach(album => {
+                    const card = document.createElement('div');
+                    card.className = 'album-cover-card';
+                    card.setAttribute('role', 'button');
+                    card.setAttribute('tabindex', '0');
+
+                    const img = document.createElement('img');
+                    img.src = album.cover;
+                    img.alt = `${album.title} 封面`;
+
+                    const nameDiv = document.createElement('div');
+                    nameDiv.className = 'album-name';
+                    nameDiv.textContent = album.title;
+
+                    const artistDiv = document.createElement('div');
+                    artistDiv.className = 'album-artist';
+                    artistDiv.textContent = album.artist;
+
+                    card.appendChild(img);
+                    card.appendChild(nameDiv);
+                    card.appendChild(artistDiv);
+
+                    card.addEventListener('click', () => openAlbumModal(album));
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openAlbumModal(album);
+                        }
+                    });
+
+                    albumWallEl.appendChild(card);
+                });
+            }
+
+            // 打开专辑弹窗
+            function openAlbumModal(album) {
+                modalAlbumTitleEl.textContent = album.title;
+                modalAlbumArtistEl.textContent = album.artist;
+                modalSongListEl.innerHTML = '';
+                album.songs.forEach(song => {
+                    modalSongListEl.appendChild(createSongItem(song));
+                });
+                albumModalEl.classList.add('open');
+                albumModalEl.setAttribute('aria-hidden', 'false');
+            }
+
+            // 关闭专辑弹窗
+            function closeAlbumModal() {
+                albumModalEl.classList.remove('open');
+                albumModalEl.setAttribute('aria-hidden', 'true');
+                // 停止弹窗内所有音频播放
+                modalSongListEl.querySelectorAll('audio').forEach(a => a.pause());
+            }
+
+            modalCloseBtnEl.addEventListener('click', closeAlbumModal);
+            albumModalEl.addEventListener('click', (e) => {
+                if (e.target === albumModalEl) closeAlbumModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && albumModalEl.classList.contains('open')) {
+                    closeAlbumModal();
+                }
+            });
+
             function renderRecommend() {
                 recommendListEl.innerHTML = '';
-                const recommendedSongs = songs.filter(song => recommendedNames.includes(song.name));
+                const recommendedSongs = allSongs.filter(song => recommendedNames.includes(song.name));
                 recommendedSongs.forEach(song => {
                     recommendListEl.appendChild(createSongItem(song));
                 });
@@ -278,10 +527,18 @@
 
             function getAllTags() {
                 const set = new Set();
-                songs.forEach(song => {
+                allSongs.forEach(song => {
                     if (Array.isArray(song.tags)) {
                         song.tags.forEach(tag => set.add(tag));
                     }
+                });
+                return Array.from(set).sort((a, b) => a.localeCompare(b, 'zh'));
+            }
+
+            function getAllAlbums() {
+                const set = new Set();
+                allSongs.forEach(song => {
+                    if (song.album) set.add(song.album);
                 });
                 return Array.from(set).sort((a, b) => a.localeCompare(b, 'zh'));
             }
@@ -311,16 +568,43 @@
                 }
             }
 
+            function rebuildAlbumOptions() {
+                const currentValue = albumSelectEl.value || 'all';
+                const albumNames = getAllAlbums();
+                const allLabel = i18n[currentLang].allAlbums;
+
+                albumSelectEl.innerHTML = '';
+                const allOption = document.createElement('option');
+                allOption.value = 'all';
+                allOption.textContent = allLabel;
+                albumSelectEl.appendChild(allOption);
+
+                albumNames.forEach(album => {
+                    const opt = document.createElement('option');
+                    opt.value = album;
+                    opt.textContent = album;
+                    albumSelectEl.appendChild(opt);
+                });
+
+                if (currentValue !== 'all' && albumNames.includes(currentValue)) {
+                    albumSelectEl.value = currentValue;
+                } else {
+                    albumSelectEl.value = 'all';
+                }
+            }
+
             function applyLanguage() {
                 const t = i18n[currentLang];
                 document.title = t.pageTitle;
                 document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'ja';
                 newYearTextEl.textContent = t.newYearText;
+                changelogLinkEl.textContent = t.changelogLink;
                 mainTitleEl.textContent = t.mainTitle;
                 subtitleEl.textContent = t.subtitle;
                 searchLabelEl.textContent = t.searchLabel;
                 searchInputEl.placeholder = t.searchPlaceholder;
                 tagLabelEl.textContent = t.tagLabel;
+                albumLabelEl.textContent = t.albumLabel;
                 emptyMessageEl.textContent = t.emptyMessage;
                 footerTextEl.textContent = t.footer;
                 langToggleEl.textContent = t.toggle;
@@ -328,6 +612,7 @@
                 updateTitleEl.textContent = t.updateTitle;
                 updateDescEl.textContent = t.updateDesc;
 
+                albumSectionTitleEl.textContent = t.albumSectionTitle;
                 recommendTitleEl.textContent = t.recommendTitle;
                 recommendDescEl.textContent = t.recommendDesc;
 
@@ -335,8 +620,11 @@
                 feedbackLabelEl.textContent = t.feedbackLabel;
                 feedbackSubmitEl.textContent = t.feedbackSubmit;
                 feedbackStatusEl.textContent = '';
+                modalCloseBtnEl.textContent = t.modalClose;
 
                 rebuildTagOptions();
+                rebuildAlbumOptions();
+                renderAlbumWall();
                 renderRecommend();
                 renderList();
             }
@@ -344,18 +632,23 @@
             function renderList() {
                 const searchTerm = searchInputEl.value.trim().toLowerCase();
                 const selectedTag = tagSelectEl.value;
+                const selectedAlbum = albumSelectEl.value;
 
-                const filtered = songs.filter(song => {
+                const filtered = allSongs.filter(song => {
                     const nameMatch = song.name.toLowerCase().includes(searchTerm);
                     const artistMatch = song.artist && song.artist.toLowerCase().includes(searchTerm);
+                    const albumMatch = song.album && song.album.toLowerCase().includes(searchTerm);
                     const tagMatch = Array.isArray(song.tags) &&
                         song.tags.some(tag => tag.toLowerCase().includes(searchTerm));
-                    const searchMatch = nameMatch || artistMatch || tagMatch;
+                    const searchMatch = nameMatch || artistMatch || albumMatch || tagMatch;
 
-                    const filterMatch = selectedTag === 'all' ||
+                    const filterTagMatch = selectedTag === 'all' ||
                         (Array.isArray(song.tags) && song.tags.includes(selectedTag));
 
-                    return searchMatch && filterMatch;
+                    const filterAlbumMatch = selectedAlbum === 'all' ||
+                        (song.album === selectedAlbum);
+
+                    return searchMatch && filterTagMatch && filterAlbumMatch;
                 });
 
                 songListEl.innerHTML = '';
@@ -378,6 +671,7 @@
 
             searchInputEl.addEventListener('input', renderList);
             tagSelectEl.addEventListener('change', renderList);
+            albumSelectEl.addEventListener('change', renderList);
 
             feedbackFormEl.addEventListener('submit', function(e) {
                 e.preventDefault();
