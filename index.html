@@ -218,6 +218,18 @@
             gap: 0.5rem;
             width: 100%;
         }
+        
+        .feedback-announce-row {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+        
+        .feedback-announce-row > * {
+            flex: 1 1 18rem;
+            min-width: 16rem;
+        }
     </style>
 </head>
 <body style="font-family: system-ui, sans-serif; line-height: 1.5; padding: 1rem; width: 100%; box-sizing: border-box;">
@@ -286,20 +298,27 @@
 
     <p id="emptyMessage" style="display: none; margin: 0 0 1rem 0; color: var(--footer-text);">没有匹配的曲目。</p>
 
-    <section style="margin: 1.5rem 0; padding-top: 0.75rem; border-top: 1px solid var(--footer-border);" class="theme-footer">
-        <h2 id="feedbackTitle" style="font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem 0;">匿名反馈</h2>
-        <form id="feedbackForm" action="https://formspree.io/f/maqajpop" method="POST"
-              style="display: flex; flex-direction: column; gap: 0.5rem; max-width: 30rem;">
-            <label id="feedbackLabel" for="feedbackMessage" style="font-size: 0.9rem;">留言（欢迎投稿新歌）：</label>
-            <textarea id="feedbackMessage" name="message" rows="3" required
-                      style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid var(--input-border); border-radius: 4px; resize: vertical; background: var(--card-bg); color: var(--text);"></textarea>
-            <button id="feedbackSubmit" type="submit"
-                    style="align-self: flex-start; padding: 0.3rem 0.8rem; font-size: 0.9rem; border: 1px solid var(--input-border); border-radius: 4px; background: var(--card-bg); color: var(--text); cursor: pointer;">
-                提交
-            </button>
-            <p id="feedbackStatus" style="margin: 0; font-size: 0.9rem; color: var(--footer-text);"></p>
-        </form>
-    </section>
+    <div class="feedback-announce-row" style="margin: 1.5rem 0; padding-top: 0.75rem; border-top: 1px solid var(--footer-border);">
+        <section class="theme-footer">
+            <h2 id="feedbackTitle" style="font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem 0;">匿名反馈</h2>
+            <form id="feedbackForm" action="https://formspree.io/f/maqajpop" method="POST"
+                  style="display: flex; flex-direction: column; gap: 0.5rem; max-width: 30rem;">
+                <label id="feedbackLabel" for="feedbackMessage" style="font-size: 0.9rem;">留言（欢迎投稿新歌）：</label>
+                <textarea id="feedbackMessage" name="message" rows="3" required
+                          style="padding: 0.25rem 0.5rem; font-size: 1rem; border: 1px solid var(--input-border); border-radius: 4px; resize: vertical; background: var(--card-bg); color: var(--text);"></textarea>
+                <button id="feedbackSubmit" type="submit"
+                        style="align-self: flex-start; padding: 0.3rem 0.8rem; font-size: 0.9rem; border: 1px solid var(--input-border); border-radius: 4px; background: var(--card-bg); color: var(--text); cursor: pointer;">
+                    提交
+                </button>
+                <p id="feedbackStatus" style="margin: 0; font-size: 0.9rem; color: var(--footer-text);"></p>
+            </form>
+        </section>
+
+        <section class="theme-footer">
+            <h2 id="noticeTitle" style="font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem 0;">公告 / 提示</h2>
+            <ul id="noticeList" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.4rem; color: var(--footer-text); font-size: 0.95rem;"></ul>
+        </section>
+    </div>
 
     <footer class="theme-footer" style="margin-top: 1.5rem; padding-top: 0.75rem; border-top: 1px solid var(--footer-border); font-size: 0.9rem;">
         <p id="footerText" style="margin: 0;">张凯轩爱音乐</p>
@@ -422,6 +441,13 @@
                     feedbackSending: "提交中…",
                     feedbackSuccess: "已提交，感谢反馈。",
                     feedbackError: "提交失败，请稍后再试。",
+                    noticeTitle: "公告 / 提示",
+                    noticeItems: [
+                        "反馈可投稿新歌，不一定都会收录。",
+                        "音频外链偶尔会受网络影响，加载慢时请稍等或刷新。",
+                        "支持切换中日文与三种主题。",
+                        "优先不会考虑华语歌，因为资源难找。"
+                    ],
                     modalClose: "关闭"
                 },
                 ja: {
@@ -455,6 +481,13 @@
                     feedbackSending: "送信中…",
                     feedbackSuccess: "送信しました。ありがとうございます。",
                     feedbackError: "送信に失敗しました。後でもう一度お試しください。",
+                    noticeTitle: "お知らせ / ヒント",
+                    noticeItems: [
+                        "新曲の投稿はフィードバックから。すべてを収録するとは限りません。",
+                        "音声リンクは回線状況により読み込みが遅れる場合があります。",
+                        "中日言語と3種類のテーマ切替に対応しています。",
+                        "中国語の曲は、音源を見つけるのが難しいため、優先的な検討対象にはなりません。"
+                    ],
                     modalClose: "閉じる"
                 }
             };
@@ -497,6 +530,8 @@
             const feedbackSubmitEl = document.getElementById('feedbackSubmit');
             const feedbackStatusEl = document.getElementById('feedbackStatus');
             const feedbackFormEl = document.getElementById('feedbackForm');
+            const noticeTitleEl = document.getElementById('noticeTitle');
+            const noticeListEl = document.getElementById('noticeList');
 
             const albumModalEl = document.getElementById('albumModal');
             const modalAlbumTitleEl = document.getElementById('modalAlbumTitle');
@@ -664,6 +699,17 @@
                 }
             });
 
+            function renderNotices() {
+                const t = i18n[currentLang];
+                noticeTitleEl.textContent = t.noticeTitle;
+                noticeListEl.innerHTML = '';
+                t.noticeItems.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = '• ' + item;
+                    noticeListEl.appendChild(li);
+                });
+            }
+
             function renderRecommend() {
                 recommendListEl.innerHTML = '';
                 const recommendedSongs = allSongs.filter(song => recommendedNames.includes(song.name));
@@ -771,7 +817,8 @@
                 feedbackSubmitEl.textContent = t.feedbackSubmit;
                 feedbackStatusEl.textContent = '';
                 modalCloseBtnEl.textContent = t.modalClose;
-
+                
+                renderNotices();
                 applyTheme();
                 rebuildTagOptions();
                 rebuildAlbumOptions();
