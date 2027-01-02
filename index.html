@@ -25,6 +25,7 @@
             --li-hover-outline: #e8b4a0;
             --link: #a33b2a;
             --modal-overlay: rgba(61, 43, 36, 0.45);
+            --divider: #eee;
         }
 
         /* 极简浅色主题 */
@@ -47,6 +48,30 @@
             --li-hover-outline: #cccccc;
             --link: #222222;
             --modal-overlay: rgba(0, 0, 0, 0.35);
+            --divider: #eeeeee;
+        }
+
+        /* 深色主题 */
+        body.theme-dark {
+            --bg: #1a1a1a;
+            --text: #e6e6e6;
+            --heading: #f0a090;
+            --card-bg: #242424;
+            --card-border: #444444;
+            --banner-bg: #333333;
+            --banner-text: #f0f0f0;
+            --footer-border: #444444;
+            --footer-text: #aaaaaa;
+            --input-border: #555555;
+            --hover-bg: #333333;
+            --hover-outline: #777777;
+            --btn-hover-bg: #3a3a3a;
+            --btn-hover-outline: #999999;
+            --li-hover-bg: #2c2c2c;
+            --li-hover-outline: #555555;
+            --link: #f0a090;
+            --modal-overlay: rgba(0, 0, 0, 0.65);
+            --divider: #3a3a3a;
         }
 
         /* ===== 基础悬停 ===== */
@@ -82,6 +107,8 @@
         }
         input, select, textarea, button {
             border-color: var(--input-border);
+            background: var(--card-bg);
+            color: var(--text);
         }
         button:hover, input:hover, select:hover, textarea:hover {
             background-color: var(--btn-hover-bg);
@@ -130,6 +157,16 @@
             text-align: center;
         }
 
+        /* 歌曲列表项小封面 */
+        .song-cover {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid var(--card-border);
+            flex: 0 0 40px;
+        }
+
         /* 弹窗遮罩 */
         .modal-overlay {
             display: none;
@@ -148,12 +185,12 @@
             background: var(--card-bg);
             border: 1px solid var(--card-border);
             border-radius: 8px;
-            max-width: 620px;
+            max-width: 680px;
             width: 100%;
             max-height: 85vh;
             overflow-y: auto;
             padding: 1.25rem;
-            box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+            box-shadow: 0 6px 24px rgba(0,0,0,0.25);
         }
         .modal-header {
             display: flex;
@@ -182,6 +219,14 @@
             outline: 1px solid var(--btn-hover-outline);
             outline-offset: 2px;
         }
+
+        /* 每日一曲卡片 */
+        .daily-song-box {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
     </style>
 </head>
 <body style="font-family: system-ui, sans-serif; line-height: 1.5; padding: 1rem; width: 100%; box-sizing: border-box;">
@@ -200,11 +245,11 @@
         </div>
         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end;">
             <button id="themeToggle" type="button"
-                    style="padding: 0.3rem 0.6rem; font-size: 0.9rem; border: 1px solid var(--input-border); border-radius: 4px; background: var(--card-bg); color: var(--text); cursor: pointer;">
+                    style="padding: 0.3rem 0.6rem; font-size: 0.9rem; border: 1px solid var(--input-border); border-radius: 4px; cursor: pointer;">
                 极简主题
             </button>
             <button id="langToggle" type="button"
-                    style="padding: 0.3rem 0.6rem; font-size: 0.9rem; border: 1px solid var(--input-border); border-radius: 4px; background: var(--card-bg); color: var(--text); cursor: pointer;">
+                    style="padding: 0.3rem 0.6rem; font-size: 0.9rem; border: 1px solid var(--input-border); border-radius: 4px; cursor: pointer;">
                 日本語
             </button>
         </div>
@@ -213,7 +258,14 @@
     <!-- 最近更新 -->
     <section class="theme-card" style="margin: 0 0 1.5rem 0; padding: 1rem; border-radius: 6px;">
         <h2 id="updateTitle" style="font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem 0;">最近更新</h2>
-        <p id="updateDesc" style="margin: 0; color: var(--footer-text); font-size: 0.95rem;">2026 年 1 月 2 日：新增专辑封面功能（测试）与主题切换；更新日志独立页面已上线。</p>
+        <p id="updateDesc" style="margin: 0; color: var(--footer-text); font-size: 0.95rem;">2026 年 1 月 2 日：新增歌曲封面、每日一曲与深色主题。</p>
+    </section>
+
+    <!-- 每日一曲 -->
+    <section class="theme-card" style="margin: 0 0 1.5rem 0; padding: 1rem; border-radius: 6px;">
+        <h2 id="dailyTitle" style="font-size: 1.2rem; font-weight: 600; margin: 0 0 0.5rem 0;">每日一曲</h2>
+        <p id="dailyDesc" style="margin: 0 0 0.75rem 0; color: var(--footer-text); font-size: 0.95rem;">每天随机选一首，点开直接听。</p>
+        <div id="dailyBox" class="daily-song-box"></div>
     </section>
 
     <!-- 专辑精选区 -->
@@ -287,7 +339,7 @@
 
     <script>
         (function() {
-            // 专辑数据
+            // ===== 专辑数据（含封面与曲目封面） =====
             const albums = [
                 {
                     title: "test",
@@ -299,6 +351,7 @@
                             artist: "棍母",
                             album: "test",
                             tags: ["测试"],
+                            cover: "https://placehold.co/80x80/a33b2a/fff?text=test",
                             src: "https://cdn.dbimg.app/替换为test.mp3"
                         },
                         {
@@ -306,19 +359,21 @@
                             artist: "棍母",
                             album: "test",
                             tags: ["测试"],
+                            cover: "https://placehold.co/80x80/a33b2a/fff?text=2",
                             src: "https://cdn.dbimg.app/替换为曲目2.mp3"
                         }
                     ]
                 }
             ];
 
-            // 普通歌曲
+            // ===== 普通歌曲 =====
             const standaloneSongs = [
                 {
                     name: "Change My Mind",
                     artist: "Altare",
                     album: "",
                     tags: ["电子", "流行"],
+                    cover: "https://placehold.co/80x80/2e2e2e/f0a090?text=CM",
                     src: "https://cdn.dbimg.app/oDwk5Pe6.mp3"
                 },
                 {
@@ -326,6 +381,7 @@
                     artist: "Athletics",
                     album: "",
                     tags: ["氛围", "摇滚", "流行"],
+                    cover: "https://placehold.co/80x80/2e2e2e/f0a090?text=III",
                     src: "https://cdn.dbimg.app/pv1ofn5t.mp3"
                 },
                 {
@@ -333,6 +389,7 @@
                     artist: "Blitz Kids",
                     album: "",
                     tags: ["摇滚"],
+                    cover: "https://placehold.co/80x80/2e2e2e/f0a090?text=OMO",
                     src: "https://cdn.dbimg.app/mS6rdWYi.mp3"
                 }
             ];
@@ -344,6 +401,7 @@
 
             const recommendedNames = ["On My Own"];
 
+            // ===== 多语言 =====
             const i18n = {
                 zh: {
                     pageTitle: "张凯轩爱音乐",
@@ -358,11 +416,15 @@
                     emptyMessage: "没有匹配的曲目。",
                     footer: "张凯轩爱音乐",
                     toggle: "日本語",
-                    themeToggle: "极简主题",
+                    themeWarm: "暖色主题",
+                    themeMinimal: "极简主题",
+                    themeDark: "深色主题",
                     newYearText: "🎉 新年快乐 · 张凯轩爱音乐 🎉",
                     changelogLink: "更新日志",
                     updateTitle: "最近更新",
-                    updateDesc: "2026 年 1 月 2 日：新增专辑封面功能（测试）与主题切换；更新日志独立页面已上线。",
+                    updateDesc: "2026 年 1 月 2 日：新增歌曲封面、每日一曲与深色主题。",
+                    dailyTitle: "每日一曲",
+                    dailyDesc: "每天随机选一首，点开直接听。",
                     albumSectionTitle: "专辑",
                     recommendTitle: "站长推荐",
                     recommendDesc: "精选曲目，优先试听。",
@@ -387,11 +449,15 @@
                     emptyMessage: "一致する曲はありません。",
                     footer: "張凱軒は音楽が好き",
                     toggle: "中文",
-                    themeToggle: "ミニマルテーマ",
+                    themeWarm: "暖色テーマ",
+                    themeMinimal: "ミニマルテーマ",
+                    themeDark: "ダークテーマ",
                     newYearText: "🎉 新年おめでとう · 張凱軒は音楽が好き 🎉",
                     changelogLink: "更新履歴",
                     updateTitle: "最近の更新",
-                    updateDesc: "2026年1月2日：アルバム機能（テスト）とテーマ切替を追加；更新履歴ページを公開しました。",
+                    updateDesc: "2026年1月2日：曲のジャケット、今日の一曲、ダークテーマを追加。",
+                    dailyTitle: "今日の一曲",
+                    dailyDesc: "毎日ランダムに一曲。すぐ再生できます。",
                     albumSectionTitle: "アルバム",
                     recommendTitle: "サイト管理者のおすすめ",
                     recommendDesc: "厳選曲。優先的に試聴できます。",
@@ -406,7 +472,8 @@
             };
 
             let currentLang = 'zh';
-            let currentTheme = localStorage.getItem('siteTheme') || 'warm'; // 读取保存的主题
+            // 三档主题：warm / minimal / dark，用 localStorage 持久化
+            let currentTheme = localStorage.getItem('siteTheme') || 'warm';
 
             const newYearTextEl = document.getElementById('newYearText');
             const changelogLinkEl = document.getElementById('changelogLink');
@@ -427,6 +494,10 @@
             const updateTitleEl = document.getElementById('updateTitle');
             const updateDescEl = document.getElementById('updateDesc');
 
+            const dailyTitleEl = document.getElementById('dailyTitle');
+            const dailyDescEl = document.getElementById('dailyDesc');
+            const dailyBoxEl = document.getElementById('dailyBox');
+
             const albumSectionTitleEl = document.getElementById('albumSectionTitle');
             const albumWallEl = document.getElementById('albumWall');
 
@@ -446,20 +517,28 @@
             const modalSongListEl = document.getElementById('modalSongList');
             const modalCloseBtnEl = document.getElementById('modalCloseBtn');
 
+            // ===== 主题切换（三档循环） =====
             function applyTheme() {
-                    if (currentTheme === 'minimal') {
-                        document.body.classList.add('theme-minimal');
-                    } else {
-                        document.body.classList.remove('theme-minimal');
-                    }
-                    localStorage.setItem('siteTheme', currentTheme); // 保存主题
-                    if (currentLang === 'zh') {
-                        themeToggleEl.textContent = currentTheme === 'minimal' ? '暖色主题' : '极简主题';
-                    } else {
-                        themeToggleEl.textContent = currentTheme === 'minimal' ? '暖色テーマ' : 'ミニマルテーマ';
-                    }
+                document.body.classList.remove('theme-minimal', 'theme-dark');
+                if (currentTheme === 'minimal') {
+                    document.body.classList.add('theme-minimal');
+                } else if (currentTheme === 'dark') {
+                    document.body.classList.add('theme-dark');
                 }
-            
+                localStorage.setItem('siteTheme', currentTheme);
+
+                const t = i18n[currentLang];
+                // 按钮文字提示“下一档”主题
+                if (currentTheme === 'warm') {
+                    themeToggleEl.textContent = t.themeMinimal;
+                } else if (currentTheme === 'minimal') {
+                    themeToggleEl.textContent = t.themeDark;
+                } else {
+                    themeToggleEl.textContent = t.themeWarm;
+                }
+            }
+
+            // ===== 统一歌曲条目：封面 + 歌名 + 艺术家 + 专辑 + 标签 + 音频 =====
             function createSongItem(song) {
                 const li = document.createElement('li');
                 li.style.display = 'flex';
@@ -467,18 +546,25 @@
                 li.style.alignItems = 'center';
                 li.style.gap = '0.75rem';
                 li.style.padding = '0.5rem 0';
-                li.style.borderBottom = '1px solid #eee';
+                li.style.borderBottom = '1px solid var(--divider)';
+
+                // 歌曲封面
+                const coverImg = document.createElement('img');
+                coverImg.className = 'song-cover';
+                coverImg.src = song.cover || 'https://placehold.co/80x80/cccccc/666666?text=♪';
+                coverImg.alt = `${song.name} 封面`;
+                coverImg.loading = 'lazy';
 
                 const nameSpan = document.createElement('span');
                 nameSpan.textContent = song.name;
-                nameSpan.style.flex = '0 0 12rem';
+                nameSpan.style.flex = '0 0 11rem';
                 nameSpan.style.whiteSpace = 'nowrap';
                 nameSpan.style.overflow = 'hidden';
                 nameSpan.style.textOverflow = 'ellipsis';
 
                 const artistSpan = document.createElement('span');
                 artistSpan.textContent = song.artist || '';
-                artistSpan.style.flex = '0 0 8rem';
+                artistSpan.style.flex = '0 0 7rem';
                 artistSpan.style.whiteSpace = 'nowrap';
                 artistSpan.style.overflow = 'hidden';
                 artistSpan.style.textOverflow = 'ellipsis';
@@ -486,7 +572,7 @@
 
                 const albumSpan = document.createElement('span');
                 albumSpan.textContent = song.album ? `《${song.album}》` : '';
-                albumSpan.style.flex = '0 0 8rem';
+                albumSpan.style.flex = '0 0 7rem';
                 albumSpan.style.whiteSpace = 'nowrap';
                 albumSpan.style.overflow = 'hidden';
                 albumSpan.style.textOverflow = 'ellipsis';
@@ -506,10 +592,11 @@
                 audio.controls = true;
                 audio.preload = 'metadata';
                 audio.src = song.src;
-                audio.style.flex = '1 1 16rem';
-                audio.style.minWidth = '14rem';
+                audio.style.flex = '1 1 14rem';
+                audio.style.minWidth = '13rem';
                 audio.style.height = '2.2rem';
 
+                li.appendChild(coverImg);
                 li.appendChild(nameSpan);
                 li.appendChild(artistSpan);
                 li.appendChild(albumSpan);
@@ -518,6 +605,20 @@
                 return li;
             }
 
+            // ===== 每日一曲（按日期固定，同一天刷新不变） =====
+            function renderDaily() {
+                dailyBoxEl.innerHTML = '';
+                if (allSongs.length === 0) return;
+
+                const today = new Date();
+                const seed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+                const index = seed % allSongs.length;
+                const song = allSongs[index];
+
+                dailyBoxEl.appendChild(createSongItem(song));
+            }
+
+            // ===== 专辑封面墙 =====
             function renderAlbumWall() {
                 albumWallEl.innerHTML = '';
                 albums.forEach(album => {
@@ -581,6 +682,7 @@
                 }
             });
 
+            // ===== 站长推荐 =====
             function renderRecommend() {
                 recommendListEl.innerHTML = '';
                 const recommendedSongs = allSongs.filter(song => recommendedNames.includes(song.name));
@@ -676,6 +778,9 @@
                 updateTitleEl.textContent = t.updateTitle;
                 updateDescEl.textContent = t.updateDesc;
 
+                dailyTitleEl.textContent = t.dailyTitle;
+                dailyDescEl.textContent = t.dailyDesc;
+
                 albumSectionTitleEl.textContent = t.albumSectionTitle;
                 recommendTitleEl.textContent = t.recommendTitle;
                 recommendDescEl.textContent = t.recommendDesc;
@@ -689,6 +794,7 @@
                 applyTheme();
                 rebuildTagOptions();
                 rebuildAlbumOptions();
+                renderDaily();
                 renderAlbumWall();
                 renderRecommend();
                 renderList();
@@ -734,8 +840,15 @@
                 applyLanguage();
             });
 
+            // 主题循环切换：warm -> minimal -> dark -> warm
             themeToggleEl.addEventListener('click', function() {
-                currentTheme = currentTheme === 'warm' ? 'minimal' : 'warm';
+                if (currentTheme === 'warm') {
+                    currentTheme = 'minimal';
+                } else if (currentTheme === 'minimal') {
+                    currentTheme = 'dark';
+                } else {
+                    currentTheme = 'warm';
+                }
                 applyTheme();
             });
 
