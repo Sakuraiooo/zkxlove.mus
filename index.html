@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>张凯轩爱音乐</title>
     <style>
-        /* ===== 主题变量 ===== */
         :root {
             --bg: #fff8f3;
             --text: #3d2b24;
@@ -28,7 +27,6 @@
             --divider: #eee;
         }
 
-        /* 极简浅色主题 */
         body.theme-minimal {
             --bg: #ffffff;
             --text: #222222;
@@ -51,7 +49,6 @@
             --divider: #eeeeee;
         }
 
-        /* 深色主题 */
         body.theme-dark {
             --bg: #1a1a1a;
             --text: #e6e6e6;
@@ -74,7 +71,6 @@
             --divider: #3a3a3a;
         }
 
-        /* ===== 基础悬停 ===== */
         a:hover, button:hover, input:hover, select:hover, textarea:hover, li:hover {
             background-color: var(--hover-bg);
             outline: 1px solid var(--hover-outline);
@@ -85,7 +81,6 @@
             outline-offset: 2px;
         }
 
-        /* ===== 主题应用 ===== */
         body {
             background-color: var(--bg);
             color: var(--text);
@@ -122,7 +117,6 @@
             color: var(--link);
         }
 
-        /* 专辑封面卡片 */
         .album-cover-card {
             display: inline-flex;
             flex-direction: column;
@@ -157,7 +151,6 @@
             text-align: center;
         }
 
-        /* 歌曲列表项小封面 */
         .song-cover {
             width: 40px;
             height: 40px;
@@ -167,7 +160,6 @@
             flex: 0 0 40px;
         }
 
-        /* 弹窗遮罩 */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -220,7 +212,6 @@
             outline-offset: 2px;
         }
 
-        /* 每日一曲卡片 */
         .daily-song-box {
             display: flex;
             align-items: center;
@@ -231,13 +222,11 @@
 </head>
 <body style="font-family: system-ui, sans-serif; line-height: 1.5; padding: 1rem; width: 100%; box-sizing: border-box;">
 
-    <!-- 新年主题横幅 -->
     <div class="theme-banner" style="padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
         <span id="newYearText" style="font-weight: 600; flex: 1; text-align: center;">🎉 新年快乐 · 张凯轩爱音乐 🎉</span>
         <a href="changelog.html" id="changelogLink" style="color: var(--banner-text); text-decoration: underline; white-space: nowrap; font-size: 0.9rem;">更新日志</a>
     </div>
 
-    <!-- 顶部标题栏 -->
     <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
         <div>
             <h1 id="mainTitle" style="font-size: 1.5rem; font-weight: 600; margin: 0 0 0.25rem 0;">张凯轩爱音乐</h1>
@@ -255,33 +244,28 @@
         </div>
     </div>
 
-    <!-- 最近更新 -->
     <section class="theme-card" style="margin: 0 0 1.5rem 0; padding: 1rem; border-radius: 6px;">
         <h2 id="updateTitle" style="font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem 0;">最近更新</h2>
         <p id="updateDesc" style="margin: 0; color: var(--footer-text); font-size: 0.95rem;">2026 年 1 月 2 日：新增歌曲封面、每日一曲与深色主题。</p>
     </section>
 
-    <!-- 每日一曲 -->
     <section class="theme-card" style="margin: 0 0 1.5rem 0; padding: 1rem; border-radius: 6px;">
         <h2 id="dailyTitle" style="font-size: 1.2rem; font-weight: 600; margin: 0 0 0.5rem 0;">每日一曲</h2>
         <p id="dailyDesc" style="margin: 0 0 0.75rem 0; color: var(--footer-text); font-size: 0.95rem;">每天随机选一首，点开直接听。</p>
         <div id="dailyBox" class="daily-song-box"></div>
     </section>
 
-    <!-- 专辑精选区 -->
     <section class="theme-card" style="margin: 0 0 1.5rem 0; padding: 1rem; border-radius: 6px;">
         <h2 id="albumSectionTitle" style="font-size: 1.2rem; font-weight: 600; margin: 0 0 0.75rem 0;">专辑</h2>
         <div id="albumWall" style="display: flex; flex-wrap: wrap; gap: 1rem;"></div>
     </section>
 
-    <!-- 站长推荐专栏 -->
     <section class="theme-card" style="margin: 0 0 1.5rem 0; padding: 1rem; border-radius: 6px;">
         <h2 id="recommendTitle" style="font-size: 1.2rem; font-weight: 600; margin: 0 0 0.5rem 0;">站长推荐</h2>
         <p id="recommendDesc" style="margin: 0 0 0.75rem 0; color: var(--footer-text); font-size: 0.95rem;">精选曲目，优先试听。</p>
         <ul id="recommendList" style="list-style: none; padding: 0; margin: 0;"></ul>
     </section>
 
-    <!-- 搜索与标签筛选 -->
     <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-bottom: 1rem;">
         <label id="searchLabel" for="searchInput" style="white-space: nowrap; min-width: 3rem;">搜索：</label>
         <input type="search" id="searchInput" placeholder="歌曲、艺术家、专辑或标签…" autocomplete="off"
@@ -298,12 +282,10 @@
         </select>
     </div>
 
-    <!-- 歌曲主列表 -->
     <ul id="songList" style="list-style: none; padding: 0; margin: 0 0 1rem 0;"></ul>
 
     <p id="emptyMessage" style="display: none; margin: 0 0 1rem 0; color: var(--footer-text);">没有匹配的曲目。</p>
 
-    <!-- 匿名反馈区块 -->
     <section style="margin: 1.5rem 0; padding-top: 0.75rem; border-top: 1px solid var(--footer-border);" class="theme-footer">
         <h2 id="feedbackTitle" style="font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem 0;">匿名反馈</h2>
         <form id="feedbackForm" action="https://formspree.io/f/maqajpop" method="POST"
@@ -323,7 +305,6 @@
         <p id="footerText" style="margin: 0;">张凯轩爱音乐</p>
     </footer>
 
-    <!-- 专辑弹窗 -->
     <div id="albumModal" class="modal-overlay" aria-hidden="true">
         <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalAlbumTitle">
             <div class="modal-header">
@@ -339,7 +320,8 @@
 
     <script>
         (function() {
-            // ===== 专辑数据（含封面与曲目封面） =====
+            const DEFAULT_COVER = "https://ts4.tc.mm.bing.net/th/id/OIP-C.FIsoo5kjSejbkhhMZdJLvQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3";
+
             const albums = [
                 {
                     title: "test",
@@ -351,7 +333,7 @@
                             artist: "棍母",
                             album: "test",
                             tags: ["测试"],
-                            cover: "https://placehold.co/80x80/a33b2a/fff?text=test",
+                            cover: DEFAULT_COVER,
                             src: "https://cdn.dbimg.app/替换为test.mp3"
                         },
                         {
@@ -359,21 +341,20 @@
                             artist: "棍母",
                             album: "test",
                             tags: ["测试"],
-                            cover: "https://placehold.co/80x80/a33b2a/fff?text=2",
+                            cover: DEFAULT_COVER,
                             src: "https://cdn.dbimg.app/替换为曲目2.mp3"
                         }
                     ]
                 }
             ];
 
-            // ===== 普通歌曲 =====
             const standaloneSongs = [
                 {
                     name: "Change My Mind",
                     artist: "Altare",
                     album: "",
                     tags: ["电子", "流行"],
-                    cover: "https://placehold.co/80x80/2e2e2e/f0a090?text=CM",
+                    cover: "http://p2.music.126.net/ADU5bb75foAvfAgCOIE5Cg==/109951172760236004.jpg?param=130y130",
                     src: "https://cdn.dbimg.app/oDwk5Pe6.mp3"
                 },
                 {
@@ -381,7 +362,7 @@
                     artist: "Athletics",
                     album: "",
                     tags: ["氛围", "摇滚", "流行"],
-                    cover: "https://placehold.co/80x80/2e2e2e/f0a090?text=III",
+                    cover: "http://p2.music.126.net/BOfHKqsug-vmcKRshieLjA==/109951164417969327.jpg?param=130y130",
                     src: "https://cdn.dbimg.app/pv1ofn5t.mp3"
                 },
                 {
@@ -389,7 +370,7 @@
                     artist: "Blitz Kids",
                     album: "",
                     tags: ["摇滚"],
-                    cover: "https://placehold.co/80x80/2e2e2e/f0a090?text=OMO",
+                    cover: "http://p2.music.126.net/olecnE2398v8Upg0yLvtcw==/109951163252609857.jpg?param=130y130",
                     src: "https://cdn.dbimg.app/mS6rdWYi.mp3"
                 }
             ];
@@ -401,7 +382,6 @@
 
             const recommendedNames = ["On My Own"];
 
-            // ===== 多语言 =====
             const i18n = {
                 zh: {
                     pageTitle: "张凯轩爱音乐",
@@ -472,7 +452,6 @@
             };
 
             let currentLang = 'zh';
-            // 三档主题：warm / minimal / dark，用 localStorage 持久化
             let currentTheme = localStorage.getItem('siteTheme') || 'warm';
 
             const newYearTextEl = document.getElementById('newYearText');
@@ -517,7 +496,6 @@
             const modalSongListEl = document.getElementById('modalSongList');
             const modalCloseBtnEl = document.getElementById('modalCloseBtn');
 
-            // ===== 主题切换（三档循环） =====
             function applyTheme() {
                 document.body.classList.remove('theme-minimal', 'theme-dark');
                 if (currentTheme === 'minimal') {
@@ -528,7 +506,6 @@
                 localStorage.setItem('siteTheme', currentTheme);
 
                 const t = i18n[currentLang];
-                // 按钮文字提示“下一档”主题
                 if (currentTheme === 'warm') {
                     themeToggleEl.textContent = t.themeMinimal;
                 } else if (currentTheme === 'minimal') {
@@ -538,7 +515,6 @@
                 }
             }
 
-            // ===== 统一歌曲条目：封面 + 歌名 + 艺术家 + 专辑 + 标签 + 音频 =====
             function createSongItem(song) {
                 const li = document.createElement('li');
                 li.style.display = 'flex';
@@ -548,10 +524,9 @@
                 li.style.padding = '0.5rem 0';
                 li.style.borderBottom = '1px solid var(--divider)';
 
-                // 歌曲封面
                 const coverImg = document.createElement('img');
                 coverImg.className = 'song-cover';
-                coverImg.src = song.cover || 'https://placehold.co/80x80/cccccc/666666?text=♪';
+                coverImg.src = song.cover || DEFAULT_COVER;
                 coverImg.alt = `${song.name} 封面`;
                 coverImg.loading = 'lazy';
 
@@ -605,7 +580,6 @@
                 return li;
             }
 
-            // ===== 每日一曲（按日期固定，同一天刷新不变） =====
             function renderDaily() {
                 dailyBoxEl.innerHTML = '';
                 if (allSongs.length === 0) return;
@@ -618,7 +592,6 @@
                 dailyBoxEl.appendChild(createSongItem(song));
             }
 
-            // ===== 专辑封面墙 =====
             function renderAlbumWall() {
                 albumWallEl.innerHTML = '';
                 albums.forEach(album => {
@@ -682,7 +655,6 @@
                 }
             });
 
-            // ===== 站长推荐 =====
             function renderRecommend() {
                 recommendListEl.innerHTML = '';
                 const recommendedSongs = allSongs.filter(song => recommendedNames.includes(song.name));
@@ -840,7 +812,6 @@
                 applyLanguage();
             });
 
-            // 主题循环切换：warm -> minimal -> dark -> warm
             themeToggleEl.addEventListener('click', function() {
                 if (currentTheme === 'warm') {
                     currentTheme = 'minimal';
