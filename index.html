@@ -214,9 +214,9 @@
 
         .daily-song-box {
             display: flex;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 0.5rem;
+            width: 100%;
         }
     </style>
 </head>
@@ -518,7 +518,7 @@
             function createSongItem(song) {
                 const li = document.createElement('li');
                 li.style.display = 'flex';
-                li.style.flexWrap = 'nowrap';
+                li.style.flexWrap = 'wrap';
                 li.style.alignItems = 'center';
                 li.style.gap = '0.75rem';
                 li.style.padding = '0.5rem 0';
@@ -529,17 +529,18 @@
                 coverImg.src = song.cover || DEFAULT_COVER;
                 coverImg.alt = `${song.name} 封面`;
                 coverImg.loading = 'lazy';
+                coverImg.style.flex = '0 0 40px';
 
                 const nameSpan = document.createElement('span');
                 nameSpan.textContent = song.name;
-                nameSpan.style.flex = '0 0 11rem';
+                nameSpan.style.flex = '0 0 12rem';
                 nameSpan.style.whiteSpace = 'nowrap';
                 nameSpan.style.overflow = 'hidden';
                 nameSpan.style.textOverflow = 'ellipsis';
 
                 const artistSpan = document.createElement('span');
                 artistSpan.textContent = song.artist || '';
-                artistSpan.style.flex = '0 0 7rem';
+                artistSpan.style.flex = '0 0 8rem';
                 artistSpan.style.whiteSpace = 'nowrap';
                 artistSpan.style.overflow = 'hidden';
                 artistSpan.style.textOverflow = 'ellipsis';
@@ -547,7 +548,7 @@
 
                 const albumSpan = document.createElement('span');
                 albumSpan.textContent = song.album ? `《${song.album}》` : '';
-                albumSpan.style.flex = '0 0 7rem';
+                albumSpan.style.flex = '0 0 8rem';
                 albumSpan.style.whiteSpace = 'nowrap';
                 albumSpan.style.overflow = 'hidden';
                 albumSpan.style.textOverflow = 'ellipsis';
@@ -556,7 +557,7 @@
 
                 const tagSpan = document.createElement('span');
                 tagSpan.textContent = Array.isArray(song.tags) ? `[${song.tags.join(', ')}]` : '';
-                tagSpan.style.flex = '0 0 8rem';
+                tagSpan.style.flex = '0 0 9rem';
                 tagSpan.style.whiteSpace = 'nowrap';
                 tagSpan.style.overflow = 'hidden';
                 tagSpan.style.textOverflow = 'ellipsis';
@@ -567,8 +568,8 @@
                 audio.controls = true;
                 audio.preload = 'metadata';
                 audio.src = song.src;
-                audio.style.flex = '1 1 14rem';
-                audio.style.minWidth = '13rem';
+                audio.style.flex = '1 1 16rem';
+                audio.style.minWidth = '16rem';
                 audio.style.height = '2.2rem';
 
                 li.appendChild(coverImg);
