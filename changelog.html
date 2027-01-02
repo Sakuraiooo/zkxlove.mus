@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>更新日志 · 张凯轩爱音乐</title>
     <style>
-        /* ===== 主题变量 ===== */
         :root {
             --bg: #fff8f3;
             --text: #3d2b24;
@@ -25,8 +24,6 @@
             --li-hover-outline: #e8b4a0;
             --link: #a33b2a;
         }
-
-        /* 极简浅色主题 */
         body.theme-minimal {
             --bg: #ffffff;
             --text: #222222;
@@ -46,15 +43,30 @@
             --li-hover-outline: #cccccc;
             --link: #222222;
         }
-
-        /* ===== 基础悬停 ===== */
+        body.theme-dark {
+            --bg: #1a1a1a;
+            --text: #e6e6e6;
+            --heading: #f0a090;
+            --card-bg: #242424;
+            --card-border: #444444;
+            --banner-bg: #333333;
+            --banner-text: #f0f0f0;
+            --footer-border: #444444;
+            --footer-text: #aaaaaa;
+            --input-border: #555555;
+            --hover-bg: #333333;
+            --hover-outline: #777777;
+            --btn-hover-bg: #3a3a3a;
+            --btn-hover-outline: #999999;
+            --li-hover-bg: #2c2c2c;
+            --li-hover-outline: #555555;
+            --link: #f0a090;
+        }
         a:hover, button:hover, li:hover {
             background-color: var(--hover-bg);
             outline: 1px solid var(--hover-outline);
             outline-offset: 2px;
         }
-
-        /* ===== 主题应用 ===== */
         body {
             background-color: var(--bg);
             color: var(--text);
@@ -130,13 +142,13 @@
                 zh: [
                     {
                         date: "2026-01-02",
-                        title: "增加专辑功能（测试）",
-                        desc: "增加专辑功能（测试）；更新日志独立页面已上线。"
+                        title: "歌曲封面、每日一曲与深色主题",
+                        desc: "新增歌曲小封面、每日一曲模块与三档主题切换（暖色/极简/深色）。"
                     },
                     {
                         date: "2026-01-02",
-                        title: "主题切换与视觉对齐",
-                        desc: "新增暖色/极简主题切换；统一列表列宽与对齐。"
+                        title: "增加专辑功能（测试）",
+                        desc: "增加专辑功能（测试）；更新日志独立页面已上线。"
                     },
                     {
                         date: "2026-01-01",
@@ -147,13 +159,13 @@
                 ja: [
                     {
                         date: "2026-01-02",
-                        title: "アルバム機能を追加（テスト）",
-                        desc: "アルバム機能を追加（テスト）；更新履歴ページを公開しました。"
+                        title: "ジャケット、今日の一曲、ダークテーマ",
+                        desc: "曲のサムネイル、今日の一曲、3段階テーマ切替（暖色/ミニマル/ダーク）を追加。"
                     },
                     {
                         date: "2026-01-02",
-                        title: "テーマ切替とレイアウト調整",
-                        desc: "暖色／ミニマルテーマ切替を追加；リストの列幅と整列を統一。"
+                        title: "アルバム機能を追加（テスト）",
+                        desc: "アルバム機能を追加（テスト）；更新履歴ページを公開しました。"
                     },
                     {
                         date: "2026-01-01",
@@ -172,8 +184,9 @@
                     subtitle: "记录张凯轩爱音乐的每一次更新。",
                     footer: "张凯轩爱音乐",
                     toggle: "日本語",
-                    themeToggle: "极简主题",
-                    themeWarm: "暖色主题"
+                    themeWarm: "暖色主题",
+                    themeMinimal: "极简主题",
+                    themeDark: "深色主题"
                 },
                 ja: {
                     pageTitle: "更新履歴 · 張凱軒は音楽が好き",
@@ -183,8 +196,9 @@
                     subtitle: "張凱軒は音楽が好きの更新記録。",
                     footer: "張凱軒は音楽が好き",
                     toggle: "中文",
-                    themeToggle: "ミニマルテーマ",
-                    themeWarm: "暖色テーマ"
+                    themeWarm: "暖色テーマ",
+                    themeMinimal: "ミニマルテーマ",
+                    themeDark: "ダークテーマ"
                 }
             };
 
@@ -201,19 +215,24 @@
             const logListEl = document.getElementById('logList');
 
             function applyTheme() {
-                    if (currentTheme === 'minimal') {
-                        document.body.classList.add('theme-minimal');
-                    } else {
-                        document.body.classList.remove('theme-minimal');
-                    }
-                    localStorage.setItem('siteTheme', currentTheme); // 保存主题
-                    if (currentLang === 'zh') {
-                        themeToggleEl.textContent = currentTheme === 'minimal' ? '暖色主题' : '极简主题';
-                    } else {
-                        themeToggleEl.textContent = currentTheme === 'minimal' ? '暖色テーマ' : 'ミニマルテーマ';
-                    }
+                document.body.classList.remove('theme-minimal', 'theme-dark');
+                if (currentTheme === 'minimal') {
+                    document.body.classList.add('theme-minimal');
+                } else if (currentTheme === 'dark') {
+                    document.body.classList.add('theme-dark');
                 }
-            
+                localStorage.setItem('siteTheme', currentTheme);
+
+                const t = texts[currentLang];
+                if (currentTheme === 'warm') {
+                    themeToggleEl.textContent = t.themeMinimal;
+                } else if (currentTheme === 'minimal') {
+                    themeToggleEl.textContent = t.themeDark;
+                } else {
+                    themeToggleEl.textContent = t.themeWarm;
+                }
+            }
+
             function renderLogs() {
                 logListEl.innerHTML = '';
                 logs[currentLang].forEach(item => {
@@ -264,7 +283,13 @@
             });
 
             themeToggleEl.addEventListener('click', function() {
-                currentTheme = currentTheme === 'warm' ? 'minimal' : 'warm';
+                if (currentTheme === 'warm') {
+                    currentTheme = 'minimal';
+                } else if (currentTheme === 'minimal') {
+                    currentTheme = 'dark';
+                } else {
+                    currentTheme = 'warm';
+                }
                 applyTheme();
             });
 
